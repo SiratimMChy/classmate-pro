@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from 'react';
+import { toast } from 'sonner';
 import { getResources } from '@/actions/server/resources';
 import PageHero from '../components/PageHero';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
@@ -8,23 +9,23 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle';
 const TYPE_META = {
   pdf: {
     icon: 'fa-file-pdf',
-    badge: 'bg-rose-50 text-rose-700 ring-rose-200',
-    iconBg: 'bg-rose-50 text-rose-600 ring-rose-100',
+    badge: 'bg-blue-50 text-blue-700',
+    iconBg: 'bg-gradient-to-br from-blue-500 to-cyan-500 text-white',
   },
   video: {
     icon: 'fa-play-circle',
-    badge: 'bg-blue-50 text-blue-700 ring-blue-200',
-    iconBg: 'bg-blue-50 text-blue-600 ring-blue-100',
+    badge: 'bg-cyan-50 text-cyan-700',
+    iconBg: 'bg-cyan-50 text-cyan-600',
   },
   link: {
     icon: 'fa-link',
-    badge: 'bg-amber-50 text-amber-700 ring-amber-200',
-    iconBg: 'bg-amber-50 text-amber-600 ring-amber-100',
+    badge: 'bg-slate-100 text-slate-700',
+    iconBg: 'bg-slate-100 text-slate-700',
   },
   other: {
     icon: 'fa-file',
-    badge: 'bg-slate-100 text-slate-700 ring-slate-200',
-    iconBg: 'bg-slate-100 text-slate-600 ring-slate-200',
+    badge: 'bg-slate-100 text-slate-700',
+    iconBg: 'bg-slate-100 text-slate-600',
   },
 };
 
@@ -36,6 +37,8 @@ export default function StudyMaterialsPage() {
   const [search, setSearch] = useState('');
   const [debouncedQuery, setDebouncedQuery] = useState('');
   const [typeFilter, setTypeFilter] = useState('all');
+  const [viewMode, setViewMode] = useState('grid');
+  const [sortAsc, setSortAsc] = useState(true);
 
   useEffect(() => {
     const timer = setTimeout(() => setDebouncedQuery(search.trim().toLowerCase()), 180);
@@ -61,15 +64,30 @@ export default function StudyMaterialsPage() {
     };
   }, []);
 
+  const typeCounts = useMemo(() => {
+    const counts = { all: allResources.length, pdf: 0, video: 0, link: 0 };
+    allResources.forEach(({ data }) => {
+      const t = data?.type || 'other';
+      if (counts[t] !== undefined) counts[t]++;
+    });
+    return counts;
+  }, [allResources]);
+
+  const handleCopyLink = (url) => {
+    if (!url) return;
+    navigator.clipboard.writeText(url).then(() => toast.success('Resource link copied!'));
+  };
+
   const filtered = useMemo(() => {
-    return allResources.filter(({ data: d }) => {
+    const list = allResources.filter(({ data: d }) => {
       if (typeFilter !== 'all' && (d.type || 'other') !== typeFilter) return false;
       if (!debouncedQuery) return true;
       return [d.title, d.description, d.type, d.fileName, d.link].some((f) =>
         (f || '').toString().toLowerCase().includes(debouncedQuery)
       );
     });
-  }, [allResources, debouncedQuery, typeFilter]);
+    return sortAsc ? list : [...list].reverse();
+  }, [allResources, debouncedQuery, typeFilter, sortAsc]);
 
   const metaText = !loaded
     ? 'Loading resources…'
@@ -126,18 +144,57 @@ export default function StudyMaterialsPage() {
                   key={t.key}
                   type="button"
                   onClick={() => setTypeFilter(t.key)}
-                  className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-all ${
+                  className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-all ${
                     typeFilter === t.key
                       ? 'bg-gradient-to-r from-blue-500 to-cyan-500 text-white'
                       : 'text-slate-600 hover:text-zinc-900'
                   }`}
                 >
-                  {t.label}
+                  <span>{t.label}</span>
+                  <span
+                    className={`rounded-full px-1.5 py-0.5 text-[10px] ${
+                      typeFilter === t.key ? 'bg-white/20 text-white' : 'bg-white text-slate-500'
+                    }`}
+                  >
+                    {typeCounts[t.key]}
+                  </span>
                 </button>
               ))}
             </div>
           </div>
-          <p className="mt-2.5 px-1 text-xs font-medium text-slate-500">{metaText}</p>
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 px-1">
+            <p className="text-xs font-medium text-slate-500">{metaText}</p>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setSortAsc((prev) => !prev)}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 transition-colors hover:border-blue-300 hover:text-blue-700"
+              >
+                <i className={`fas ${sortAsc ? 'fa-arrow-down-a-z' : 'fa-arrow-up-z-a'} text-[11px]`} />
+                {sortAsc ? 'A-Z' : 'Z-A'}
+              </button>
+              <div className="inline-flex rounded-xl border border-slate-200 bg-white p-0.5">
+                {[
+                  { key: 'grid', icon: 'fa-grip' },
+                  { key: 'list', icon: 'fa-list' },
+                ].map((v) => (
+                  <button
+                    key={v.key}
+                    type="button"
+                    onClick={() => setViewMode(v.key)}
+                    title={`${v.key} view`}
+                    className={`flex h-7 w-7 items-center justify-center rounded-lg text-xs transition-colors ${
+                      viewMode === v.key
+                        ? 'bg-gradient-to-r from-blue-500 to-cyan-500 text-white'
+                        : 'text-slate-400 hover:text-zinc-900'
+                    }`}
+                  >
+                    <i className={`fas ${v.icon}`} />
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* Grid */}
@@ -153,11 +210,53 @@ export default function StudyMaterialsPage() {
               <p className="mt-3 text-sm font-medium text-slate-500">No resources found.</p>
             </div>
           ) : (
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className={viewMode === 'grid' ? 'grid gap-5 sm:grid-cols-2 lg:grid-cols-3' : 'space-y-3'}>
               {filtered.map(({ id, data: r }) => {
                 const t = r.type || 'other';
                 const meta = TYPE_META[t] || TYPE_META.other;
                 const url = r.fileURL || r.link || '';
+                if (viewMode === 'list') {
+                  return (
+                    <div
+                      key={id}
+                      className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200/80 bg-white p-4 transition-all hover:border-blue-300 sm:flex-row sm:items-center"
+                    >
+                      <div className="flex min-w-0 items-center gap-3.5">
+                        <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${meta.iconBg}`}>
+                          <i className={`fas ${meta.icon}`} />
+                        </span>
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2">
+                            <h3 className="truncate text-sm font-bold text-zinc-900">{r.title || 'Untitled'}</h3>
+                            <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${meta.badge}`}>{t}</span>
+                          </div>
+                          {r.description && <p className="mt-0.5 truncate text-xs text-slate-500">{r.description}</p>}
+                        </div>
+                      </div>
+                      {url && (
+                        <div className="flex shrink-0 items-center gap-2">
+                          <a
+                            href={url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 rounded-xl bg-obsidian-950 px-4 py-2 text-xs font-semibold text-white transition-all hover:bg-gradient-to-r hover:from-blue-500 hover:to-cyan-500"
+                          >
+                            <i className={`fas ${r.fileURL ? 'fa-download' : 'fa-external-link-alt'} text-[10px]`} />
+                            {r.fileURL ? 'Open File' : 'Open Link'}
+                          </a>
+                          <button
+                            type="button"
+                            onClick={() => handleCopyLink(url)}
+                            title="Copy link"
+                            className="flex h-8 w-8 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-500 hover:border-blue-300 hover:text-blue-600"
+                          >
+                            <i className="fas fa-copy text-xs" />
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  );
+                }
                 return (
                   <div
                     key={id}
@@ -193,12 +292,12 @@ export default function StudyMaterialsPage() {
                     )}
 
                     {url && (
-                      <div className="mt-5 pt-3">
+                      <div className="mt-5 flex items-center gap-2 pt-3">
                         <a
                           href={url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-obsidian-950 px-4 py-2.5 text-xs font-semibold text-white transition-all hover:bg-gradient-to-r hover:from-blue-500 hover:to-cyan-500"
+                          className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-obsidian-950 px-4 py-2.5 text-xs font-semibold text-white transition-all hover:bg-gradient-to-r hover:from-blue-500 hover:to-cyan-500"
                         >
                           <i
                             className={`fas ${
@@ -207,6 +306,14 @@ export default function StudyMaterialsPage() {
                           />
                           {r.fileURL ? 'Open File' : 'Open Link'}
                         </a>
+                        <button
+                          type="button"
+                          onClick={() => handleCopyLink(url)}
+                          title="Copy resource link"
+                          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-500 transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600"
+                        >
+                          <i className="fas fa-copy text-xs" />
+                        </button>
                       </div>
                     )}
                   </div>

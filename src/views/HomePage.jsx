@@ -167,7 +167,7 @@ export default function HomePage() {
       {/* ── Hero Section ── */}
       <section
         id="home"
-        className="relative flex min-h-screen items-center overflow-hidden bg-neutral-900 pt-16 text-white"
+        className="relative flex min-h-[600px] items-center overflow-hidden bg-neutral-900 pt-16 text-white sm:min-h-[680px] lg:min-h-[760px]"
       >
         <video
           src="/images/homeVideo.mp4"
@@ -176,26 +176,26 @@ export default function HomePage() {
           loop
           playsInline
           preload="auto"
-          className="absolute inset-0 h-full w-full scale-105 object-cover blur-[3px]"
+          className="absolute inset-0 h-full w-full scale-105 object-cover object-bottom blur-[3px]"
         />
         {/* Neutral soft scrim (no blue tint) keeps natural campus colors and sharp text contrast */}
         <div className="pointer-events-none absolute inset-0 bg-black/35" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/50 via-black/20 to-transparent" />
 
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/35 px-4 py-1.5 text-xs font-semibold tracking-wide text-white shadow-sm backdrop-blur-md">
               <i className="fas fa-graduation-cap text-amber-300" />
               Leading University Academic Platform
             </span>
-            <h1 className="mt-6 flex flex-wrap items-start gap-2 text-5xl font-black leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl">
+            <h1 className="mt-6 flex flex-nowrap items-start gap-1.5 whitespace-nowrap text-[2.65rem] font-black leading-[1.05] tracking-tight text-white sm:gap-2 sm:text-6xl lg:text-7xl">
               <span>
                 Class
                 <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
                   Mate
                 </span>
               </span>
-              <span className="-mt-1 inline-flex items-center rounded-xl bg-white/15 px-2.5 py-0.5 text-sm font-bold tracking-wide text-white/95 backdrop-blur-md sm:-mt-1.5 sm:px-3 sm:py-1 sm:text-base">
+              <span className="-mt-1 inline-flex shrink-0 items-center rounded-xl bg-white/15 px-2 py-0.5 text-xs font-bold tracking-wide text-white/95 backdrop-blur-md sm:-mt-1.5 sm:px-3 sm:py-1 sm:text-base">
                 Pro
               </span>
             </h1>
@@ -207,21 +207,21 @@ export default function HomePage() {
               academic tools, verified exam banks, clubs, forms, and AI assistance.
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-3.5">
+            <div className="mt-9 grid max-w-sm grid-cols-2 gap-2.5 sm:inline-grid sm:max-w-none sm:gap-3.5">
               <a
                 href="#services"
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-cyan-500 px-6 py-3.5 text-sm font-semibold text-white transition-all hover:from-blue-400 hover:to-cyan-400 active:scale-[0.98]"
+                className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-blue-500 to-cyan-500 px-3.5 py-3 text-xs font-semibold text-white transition-all hover:from-blue-400 hover:to-cyan-400 active:scale-[0.98] sm:px-6 sm:py-3.5 sm:text-sm"
               >
-                Explore Services
-                <i className="fas fa-arrow-right text-xs" />
+                <span>Explore Services</span>
+                <i className="fas fa-arrow-right text-[11px] sm:text-xs" />
               </a>
               <button
                 type="button"
                 onClick={() => setModalOpen(true)}
-                className="inline-flex items-center gap-2 rounded-xl bg-white/15 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-all hover:bg-white/25"
+                className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-white/15 px-3.5 py-3 text-xs font-semibold text-white backdrop-blur-md transition-all hover:bg-white/25 sm:px-6 sm:py-3.5 sm:text-sm"
               >
                 <i className="fas fa-circle-info text-amber-300" />
-                Learn More
+                <span>Learn More</span>
               </button>
             </div>
           </div>

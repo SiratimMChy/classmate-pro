@@ -53,9 +53,9 @@ const SERVICE_LINKS = [
 const SERVICE_PATHS = new Set(SERVICE_LINKS.map((s) => s.to));
 
 const PRIMARY_LINKS = [
-  { to: '/chatbot', label: 'AI Assistant' },
-  { to: '/cgpa', label: 'CGPA' },
-  { to: '/compiler', label: 'Compiler' },
+  { to: '/chatbot', label: 'AI Assistant', icon: 'fa-robot' },
+  { to: '/cgpa', label: 'CGPA', icon: 'fa-calculator' },
+  { to: '/compiler', label: 'Compiler', icon: 'fa-terminal' },
 ];
 
 export default function Navbar({ homeLink = '/', variant = 'light', transparentTop = false }) {
@@ -65,6 +65,7 @@ export default function Navbar({ homeLink = '/', variant = 'light', transparentT
 
   const [scrolled, setScrolled] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
 
@@ -84,6 +85,7 @@ export default function Navbar({ homeLink = '/', variant = 'light', transparentT
 
   useEffect(() => {
     setServicesOpen(false);
+    setMobileServicesOpen(false);
     setDropdownOpen(false);
     setDrawerOpen(false);
   }, [pathname]);
@@ -453,152 +455,237 @@ export default function Navbar({ homeLink = '/', variant = 'light', transparentT
           <button
             type="button"
             aria-label="Toggle menu"
+            aria-expanded={drawerOpen}
             onClick={() => setDrawerOpen((prev) => !prev)}
-            className={`inline-flex h-9 w-9 flex-col items-center justify-center gap-1.5 rounded-full border transition-colors lg:hidden ${
+            className={`inline-flex h-9 w-9 items-center justify-center rounded-xl transition-colors lg:hidden ${
               isDark
-                ? 'border-zinc-700 bg-zinc-800 text-slate-200'
+                ? 'bg-zinc-800 text-slate-200 hover:bg-zinc-700'
                 : isOverHero
-                  ? 'border-white/25 bg-white/10 text-white backdrop-blur-md'
-                  : 'border-slate-200 bg-white text-slate-700'
+                  ? 'bg-white/15 text-white backdrop-blur-md hover:bg-white/25'
+                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200/80'
             }`}
           >
-            <span
-              className={`h-0.5 w-4 rounded-full bg-current transition-transform duration-200 ${
-                drawerOpen ? 'translate-y-2 rotate-45' : ''
-              }`}
-            />
-            <span
-              className={`h-0.5 w-4 rounded-full bg-current transition-opacity duration-200 ${
-                drawerOpen ? 'opacity-0' : ''
-              }`}
-            />
-            <span
-              className={`h-0.5 w-4 rounded-full bg-current transition-transform duration-200 ${
-                drawerOpen ? '-translate-y-2 -rotate-45' : ''
-              }`}
-            />
+            <i className={`fas ${drawerOpen ? 'fa-times' : 'fa-bars'} text-sm`} />
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Slide-Down Menu */}
       {drawerOpen && (
-        <div
-          className={`max-h-[calc(100vh-4rem)] overflow-y-auto border-t px-4 py-5 shadow-xs lg:hidden ${
-            isDark
-              ? 'border-zinc-800 bg-zinc-900 text-slate-100'
-              : 'border-slate-200/80 bg-white text-zinc-900'
-          }`}
-        >
-          <div className="space-y-5">
-            <div>
-              <p className="mb-2 px-2 text-[10px] font-bold uppercase tracking-widest text-slate-400">
-                Main
-              </p>
-              <div className="grid grid-cols-2 gap-1.5">
-                {homeLink.startsWith('#') ? (
-                  <a
-                    href={homeLink}
-                    onClick={closeDrawer}
-                    className={`rounded-xl px-3 py-2.5 text-sm ${linkClass(isHomeActive)}`}
-                  >
-                    Home
-                  </a>
-                ) : (
-                  <Link
-                    href={homeLink}
-                    onClick={closeDrawer}
-                    className={`rounded-xl px-3 py-2.5 text-sm ${linkClass(isHomeActive)}`}
-                  >
-                    Home
-                  </Link>
-                )}
-                {PRIMARY_LINKS.map((item) => (
-                  <Link
-                    key={item.to}
-                    href={item.to}
-                    onClick={closeDrawer}
-                    className={`rounded-xl px-3 py-2.5 text-sm ${linkClass(
-                      pathname === item.to
-                    )}`}
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-                {isAdmin && (
-                  <Link
-                    href="/admin"
-                    onClick={closeDrawer}
-                    className={`col-span-2 rounded-xl px-3 py-2.5 text-sm ${linkClass(
-                      pathname.startsWith('/admin')
-                    )}`}
-                  >
-                    <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                    Admin Dashboard
-                  </Link>
+        <>
+          <div
+            onClick={closeDrawer}
+            className="fixed inset-x-0 bottom-0 top-16 z-40 bg-slate-900/25 backdrop-blur-[2px] lg:hidden"
+          />
+          <nav
+            aria-label="Mobile navigation"
+            className={`relative z-50 max-h-[calc(100dvh-4rem)] overflow-y-auto border-t px-4 py-4 lg:hidden ${
+              isDark
+                ? 'border-zinc-800 bg-zinc-900 text-slate-100'
+                : 'border-slate-100 bg-white text-zinc-900'
+            }`}
+          >
+            <div className="mx-auto max-w-md space-y-1">
+              {/* Home */}
+              {homeLink.startsWith('#') ? (
+                <a
+                  href={homeLink}
+                  onClick={closeDrawer}
+                  className={`flex items-center justify-between rounded-xl px-3.5 py-3 text-[15px] transition-colors ${
+                    isHomeActive
+                      ? isDark
+                        ? 'bg-blue-500/15 text-blue-300 font-semibold'
+                        : 'bg-blue-50 text-blue-700 font-semibold'
+                      : isDark
+                        ? 'text-slate-200 hover:bg-zinc-800 font-medium'
+                        : 'text-slate-700 hover:bg-slate-50 font-medium'
+                  }`}
+                >
+                  <span className="flex items-center gap-3">
+                    <i className="fas fa-home w-4 text-center text-sm text-blue-500" />
+                    <span>Home</span>
+                  </span>
+                  <i className="fas fa-chevron-right text-[10px] opacity-30" />
+                </a>
+              ) : (
+                <Link
+                  href={homeLink}
+                  onClick={closeDrawer}
+                  className={`flex items-center justify-between rounded-xl px-3.5 py-3 text-[15px] transition-colors ${
+                    isHomeActive
+                      ? isDark
+                        ? 'bg-blue-500/15 text-blue-300 font-semibold'
+                        : 'bg-blue-50 text-blue-700 font-semibold'
+                      : isDark
+                        ? 'text-slate-200 hover:bg-zinc-800 font-medium'
+                        : 'text-slate-700 hover:bg-slate-50 font-medium'
+                  }`}
+                >
+                  <span className="flex items-center gap-3">
+                    <i className="fas fa-home w-4 text-center text-sm text-blue-500" />
+                    <span>Home</span>
+                  </span>
+                  <i className="fas fa-chevron-right text-[10px] opacity-30" />
+                </Link>
+              )}
+
+              {/* Collapsible Services Accordion */}
+              <div>
+                <button
+                  type="button"
+                  onClick={() => setMobileServicesOpen((prev) => !prev)}
+                  className={`flex w-full items-center justify-between rounded-xl px-3.5 py-3 text-[15px] transition-colors ${
+                    isServicesActive || mobileServicesOpen
+                      ? isDark
+                        ? 'bg-zinc-800 text-white font-semibold'
+                        : 'bg-slate-50 text-slate-900 font-semibold'
+                      : isDark
+                        ? 'text-slate-200 hover:bg-zinc-800 font-medium'
+                        : 'text-slate-700 hover:bg-slate-50 font-medium'
+                  }`}
+                >
+                  <span className="flex items-center gap-3">
+                    <i className="fas fa-th-large w-4 text-center text-sm text-blue-500" />
+                    <span>Services</span>
+                    <span className="rounded-full bg-blue-50 px-2 py-0.5 text-[11px] font-semibold text-blue-600">
+                      {SERVICE_LINKS.length}
+                    </span>
+                  </span>
+                  <i
+                    className={`fas fa-chevron-down text-xs text-slate-400 transition-transform duration-200 ${
+                      mobileServicesOpen ? 'rotate-180 text-blue-500' : ''
+                    }`}
+                  />
+                </button>
+
+                {mobileServicesOpen && (
+                  <div className="mt-1 space-y-1 pl-3">
+                    {SERVICE_LINKS.map((item) => {
+                      const active = pathname === item.to;
+                      return (
+                        <Link
+                          key={item.to}
+                          href={item.to}
+                          onClick={closeDrawer}
+                          className={`flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors ${
+                            active
+                              ? isDark
+                                ? 'bg-blue-500/15 text-blue-300 font-semibold'
+                                : 'bg-blue-50 text-blue-700 font-semibold'
+                              : isDark
+                                ? 'text-slate-300 hover:bg-zinc-800'
+                                : 'text-slate-700 hover:bg-slate-50'
+                          }`}
+                        >
+                          <span
+                            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
+                              isDark ? 'bg-zinc-800 text-cyan-400' : item.tint
+                            }`}
+                          >
+                            <i className={`fas ${item.icon} text-xs`} />
+                          </span>
+                          <div className="min-w-0 flex-1">
+                            <p className="text-[13.5px] font-semibold leading-tight">{item.label}</p>
+                            <p className="mt-0.5 text-[11px] opacity-65">{item.desc}</p>
+                          </div>
+                        </Link>
+                      );
+                    })}
+                  </div>
                 )}
               </div>
-            </div>
 
-            <div>
-              <p className="mb-2 px-2 text-[10px] font-bold uppercase tracking-widest text-slate-400">
-                Academic Services
-              </p>
-              <div className="space-y-1">
-                {SERVICE_LINKS.map((item) => (
+              {/* Primary Links */}
+              {PRIMARY_LINKS.map((item) => {
+                const active = pathname === item.to;
+                return (
                   <Link
                     key={item.to}
                     href={item.to}
                     onClick={closeDrawer}
-                    className={`flex items-center gap-3 rounded-xl px-2.5 py-2 text-sm transition-colors ${
-                      pathname === item.to
+                    className={`flex items-center justify-between rounded-xl px-3.5 py-3 text-[15px] transition-colors ${
+                      active
                         ? isDark
                           ? 'bg-blue-500/15 text-blue-300 font-semibold'
                           : 'bg-blue-50 text-blue-700 font-semibold'
                         : isDark
-                          ? 'text-slate-300 hover:bg-zinc-800'
-                          : 'text-slate-700 hover:bg-slate-50'
+                          ? 'text-slate-200 hover:bg-zinc-800 font-medium'
+                          : 'text-slate-700 hover:bg-slate-50 font-medium'
                     }`}
                   >
-                    <span
-                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ring-1 ring-inset ${
-                        isDark ? 'bg-zinc-800 text-blue-400 ring-zinc-700' : item.tint
-                      }`}
-                    >
-                      <i className={`fas ${item.icon} text-xs`} />
+                    <span className="flex items-center gap-3">
+                      <i className={`fas ${item.icon} w-4 text-center text-sm text-blue-500`} />
+                      <span>{item.label}</span>
                     </span>
-                    <div className="min-w-0">
-                      <p className="text-[13px] font-semibold">{item.label}</p>
-                      <p className="text-[11px] opacity-65">{item.desc}</p>
-                    </div>
+                    <i className="fas fa-chevron-right text-[10px] opacity-30" />
                   </Link>
-                ))}
-              </div>
-            </div>
+                );
+              })}
 
-            <div className={`border-t pt-4 ${isDark ? 'border-zinc-800' : 'border-slate-100'}`}>
-              {currentUser ? (
-                <button
-                  type="button"
-                  onClick={handleSignOut}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
-                >
-                  <i className="fas fa-sign-out-alt text-xs" />
-                  Sign Out ({email})
-                </button>
-              ) : (
+              {isAdmin && (
                 <Link
-                  href="/register"
+                  href="/admin"
                   onClick={closeDrawer}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-500"
+                  className={`flex items-center justify-between rounded-xl px-3.5 py-3 text-[15px] transition-colors ${
+                    pathname.startsWith('/admin')
+                      ? isDark
+                        ? 'bg-blue-500/15 text-blue-300 font-semibold'
+                        : 'bg-blue-50 text-blue-700 font-semibold'
+                      : isDark
+                        ? 'text-slate-200 hover:bg-zinc-800 font-medium'
+                        : 'text-slate-700 hover:bg-slate-50 font-medium'
+                  }`}
                 >
-                  <span>Get Started</span>
-                  <i className="fas fa-arrow-right text-xs" />
+                  <span className="flex items-center gap-3">
+                    <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                    <span>Admin Dashboard</span>
+                  </span>
+                  <i className="fas fa-chevron-right text-[10px] opacity-30" />
                 </Link>
               )}
+
+              {/* Auth Footer */}
+              <div className={`mt-3 border-t pt-4 ${isDark ? 'border-zinc-800' : 'border-slate-100'}`}>
+                {currentUser ? (
+                  <button
+                    type="button"
+                    onClick={handleSignOut}
+                    className={`flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition-colors ${
+                      isDark
+                        ? 'bg-zinc-800 text-slate-200 hover:bg-zinc-700'
+                        : 'bg-slate-100 text-slate-700 hover:bg-blue-50 hover:text-blue-700'
+                    }`}
+                  >
+                    <i className="fas fa-sign-out-alt text-xs" />
+                    <span className="truncate">Sign Out ({email})</span>
+                  </button>
+                ) : (
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <Link
+                      href="/login"
+                      onClick={closeDrawer}
+                      className={`flex items-center justify-center rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors ${
+                        isDark
+                          ? 'bg-zinc-800 text-slate-200 hover:bg-zinc-700'
+                          : 'bg-slate-100 text-slate-700 hover:bg-slate-200/70'
+                      }`}
+                    >
+                      Sign In
+                    </Link>
+                    <Link
+                      href="/register"
+                      onClick={closeDrawer}
+                      className="flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-500 to-cyan-500 px-4 py-2.5 text-sm font-semibold text-white transition-all hover:from-blue-400 hover:to-cyan-400"
+                    >
+                      <span>Get Started</span>
+                      <i className="fas fa-arrow-right text-[11px]" />
+                    </Link>
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
-        </div>
+          </nav>
+        </>
       )}
     </header>
   );

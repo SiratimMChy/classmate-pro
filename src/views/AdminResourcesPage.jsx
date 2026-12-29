@@ -9,9 +9,9 @@ import { confirmDelete, sweetToast } from '../utils/alerts';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 const TYPE_META = {
-  pdf: { icon: 'fa-file-pdf', bg: 'bg-rose-50 text-rose-600 ring-rose-200', label: 'PDF' },
-  video: { icon: 'fa-play-circle', bg: 'bg-blue-50 text-blue-600 ring-blue-200', label: 'Video' },
-  link: { icon: 'fa-link', bg: 'bg-amber-50 text-amber-600 ring-amber-200', label: 'Link' },
+  pdf: { icon: 'fa-file-pdf', bg: 'bg-blue-50 text-blue-600', label: 'PDF' },
+  video: { icon: 'fa-play-circle', bg: 'bg-cyan-50 text-cyan-600', label: 'Video' },
+  link: { icon: 'fa-link', bg: 'bg-slate-100 text-slate-700', label: 'Link' },
 };
 
 const inputCls =

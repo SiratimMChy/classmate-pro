@@ -1,67 +1,81 @@
 "use client";
 
+import { useState } from 'react';
 import Link from 'next/link';
+import { toast } from 'sonner';
 
-const QUICK_LINKS = [
+const ACADEMIC_LINKS = [
   { to: '/study-materials', label: 'Study Materials' },
-  { to: '/front-page', label: 'Front Page Generator' },
   { to: '/previous-questions', label: 'Previous Questions' },
   { to: '/submit-question', label: 'Submit Question' },
+  { to: '/front-page', label: 'Front Page Generator' },
   { to: '/makeup-exam', label: 'Makeup Exam Form' },
 ];
 
 const TOOL_LINKS = [
+  { to: '/chatbot', label: 'StudyMate AI' },
   { to: '/cgpa', label: 'CGPA Calculator' },
   { to: '/compiler', label: 'Online Compiler' },
-  { to: '/chatbot', label: 'AI Study Assistant' },
   { to: '/club-registration', label: 'Club Registration' },
 ];
 
+const SOCIAL_LINKS = [
+  { href: 'https://www.facebook.com', icon: 'fa-facebook-f', label: 'Facebook' },
+  { href: 'https://www.twitter.com', icon: 'fa-twitter', label: 'Twitter' },
+  { href: 'https://www.instagram.com', icon: 'fa-instagram', label: 'Instagram' },
+  { href: 'https://www.linkedin.com', icon: 'fa-linkedin-in', label: 'LinkedIn' },
+];
+
 export default function Footer() {
-  const scrollToTop = (e) => {
-    e.preventDefault();
+  const [copiedKey, setCopiedKey] = useState('');
+
+  const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  return (
-    <footer className="print-hide relative z-10 mt-auto bg-obsidian-950 text-slate-300">
-      <div className="h-1 w-full bg-gradient-to-r from-blue-500 via-blue-600 to-cyan-400" />
+  const copyContact = (key, value, label) => {
+    navigator.clipboard.writeText(value).then(() => {
+      setCopiedKey(key);
+      toast.success(`${label} copied to clipboard`);
+      setTimeout(() => setCopiedKey((prev) => (prev === key ? '' : prev)), 1800);
+    });
+  };
 
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+  return (
+    <footer className="print-hide relative z-10 mt-auto bg-gradient-to-br from-slate-900 via-[#0f172a] to-blue-950 text-slate-300">
+      <div className="h-[2px] w-full bg-gradient-to-r from-blue-500 via-cyan-400 to-blue-500" />
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-14">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand */}
-          <div className="lg:col-span-1">
-            <Link href="/" className="inline-flex items-center gap-2.5">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 text-white shadow-2xs">
-                <i className="fas fa-graduation-cap" />
+          <div className="lg:col-span-4">
+            <Link href="/" className="group inline-flex items-center gap-2.5">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 text-white transition-transform duration-200 group-hover:scale-105">
+                <i className="fas fa-graduation-cap text-sm" />
               </span>
-              <span className="inline-flex items-center gap-2 text-xl font-extrabold tracking-tight text-white">
+              <span className="inline-flex items-center gap-1.5 text-xl font-extrabold tracking-tight text-white">
                 <span>
-                  Class<span className="text-blue-400">Mate</span>
+                  Class<span className="text-cyan-400">Mate</span>
                 </span>
-                <span className="rounded-lg border border-white/15 bg-white/10 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-cyan-200 backdrop-blur-md">
+                <span className="rounded-md bg-blue-500/20 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-cyan-200">
                   Pro
                 </span>
               </span>
             </Link>
-            <p className="mt-4 text-sm leading-relaxed text-slate-400">
-              A unified academic collaboration platform for Leading University students tools,
-              resources, clubs, and exam services in one place.
+
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-400">
+              A unified academic companion for Leading University students. Study resources, smart
+              tools, clubs, and exam forms in one place.
             </p>
-            <div className="mt-5 flex items-center gap-2.5">
-              {[
-                { href: 'https://www.facebook.com', icon: 'fa-facebook-f', label: 'Facebook' },
-                { href: 'https://www.twitter.com', icon: 'fa-twitter', label: 'Twitter' },
-                { href: 'https://www.instagram.com', icon: 'fa-instagram', label: 'Instagram' },
-                { href: 'https://www.linkedin.com', icon: 'fa-linkedin-in', label: 'LinkedIn' },
-              ].map((s) => (
+
+            <div className="mt-5 flex items-center gap-2">
+              {SOCIAL_LINKS.map((s) => (
                 <a
                   key={s.label}
                   href={s.href}
                   target="_blank"
                   rel="noreferrer"
                   aria-label={s.label}
-                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-900 text-slate-400 transition-all hover:border-blue-500/60 hover:bg-blue-600 hover:text-white"
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-white/5 text-slate-400 transition-all duration-200 hover:-translate-y-0.5 hover:bg-gradient-to-br hover:from-blue-500 hover:to-cyan-500 hover:text-white"
                 >
                   <i className={`fab ${s.icon} text-xs`} />
                 </a>
@@ -70,18 +84,17 @@ export default function Footer() {
           </div>
 
           {/* Academic Links */}
-          <div>
+          <div className="lg:col-span-2">
             <h4 className="text-xs font-semibold uppercase tracking-wider text-white">
-              Academic Services
+              Academics
             </h4>
             <ul className="mt-4 space-y-2.5">
-              {QUICK_LINKS.map((item) => (
+              {ACADEMIC_LINKS.map((item) => (
                 <li key={item.to}>
                   <Link
                     href={item.to}
-                    className="group inline-flex items-center gap-2 text-sm text-slate-400 transition-colors hover:text-blue-400"
+                    className="inline-block text-sm text-slate-400 transition-all duration-150 hover:translate-x-0.5 hover:text-cyan-300"
                   >
-                    <i className="fas fa-chevron-right text-[10px] text-slate-600 transition-transform group-hover:translate-x-0.5 group-hover:text-blue-400" />
                     {item.label}
                   </Link>
                 </li>
@@ -90,7 +103,7 @@ export default function Footer() {
           </div>
 
           {/* Tools */}
-          <div>
+          <div className="lg:col-span-2">
             <h4 className="text-xs font-semibold uppercase tracking-wider text-white">
               Smart Tools
             </h4>
@@ -99,9 +112,8 @@ export default function Footer() {
                 <li key={item.to}>
                   <Link
                     href={item.to}
-                    className="group inline-flex items-center gap-2 text-sm text-slate-400 transition-colors hover:text-blue-400"
+                    className="inline-block text-sm text-slate-400 transition-all duration-150 hover:translate-x-0.5 hover:text-cyan-300"
                   >
-                    <i className="fas fa-chevron-right text-[10px] text-slate-600 transition-transform group-hover:translate-x-0.5 group-hover:text-blue-400" />
                     {item.label}
                   </Link>
                 </li>
@@ -109,66 +121,85 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Contact */}
-          <div>
+          {/* Campus & Interactive Contact */}
+          <div className="lg:col-span-4">
             <h4 className="text-xs font-semibold uppercase tracking-wider text-white">
-              Campus &amp; Contact
+              Campus &amp; Support
             </h4>
-            <div className="mt-4 space-y-3 text-sm text-slate-400">
-              <div className="flex items-start gap-3">
-                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-zinc-900 text-blue-400 ring-1 ring-zinc-800">
-                  <i className="fas fa-map-marker-alt text-xs" />
+            <div className="mt-4 space-y-2">
+              <a
+                href="https://maps.app.goo.gl/EuNhvDuMvFdUV18p8"
+                target="_blank"
+                rel="noreferrer"
+                className="group flex items-center justify-between rounded-xl px-3 py-2 text-sm text-slate-300 transition-colors hover:bg-white/5 hover:text-white"
+              >
+                <span className="flex items-center gap-3">
+                  <i className="fas fa-map-marker-alt w-4 text-center text-cyan-400" />
+                  <span>Leading University, Ragibnagar, Sylhet</span>
                 </span>
-                <div>
-                  <a
-                    href="https://maps.app.goo.gl/EuNhvDuMvFdUV18p8"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="font-medium text-slate-200 hover:text-blue-400"
-                  >
-                    Leading University
-                  </a>
-                  <p className="text-xs text-slate-400">
-                    Ragibnagar, South Surma, Sylhet-3112, Bangladesh
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-center gap-3">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-zinc-900 text-blue-400 ring-1 ring-zinc-800">
-                  <i className="fas fa-phone-alt text-xs" />
+                <i className="fas fa-arrow-up-right-from-square text-[10px] text-slate-400 opacity-0 transition-opacity group-hover:opacity-100" />
+              </a>
+
+              <button
+                type="button"
+                onClick={() => copyContact('phone', '+880 1700-000000', 'Phone number')}
+                className="group flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm text-slate-300 transition-colors hover:bg-white/5 hover:text-white"
+              >
+                <span className="flex items-center gap-3">
+                  <i className="fas fa-phone-alt w-4 text-center text-cyan-400" />
+                  <span>+880 1700-000000</span>
                 </span>
-                <span>+880 1700-000000</span>
-              </div>
-              <div className="flex items-center gap-3">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-zinc-900 text-blue-400 ring-1 ring-zinc-800">
-                  <i className="fas fa-envelope text-xs" />
+                <span className="text-[11px] font-medium text-slate-400 transition-colors group-hover:text-cyan-300">
+                  {copiedKey === 'phone' ? (
+                    <span className="inline-flex items-center gap-1 text-emerald-400">
+                      <i className="fas fa-check text-[10px]" /> Copied
+                    </span>
+                  ) : (
+                    <i className="fas fa-copy text-[11px]" />
+                  )}
                 </span>
-                <a
-                  href="mailto:support@classmate.org"
-                  className="text-xs transition-colors hover:text-blue-400"
-                >
-                  support@classmate.org
-                </a>
-              </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => copyContact('email', 'support@classmate.org', 'Email address')}
+                className="group flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm text-slate-300 transition-colors hover:bg-white/5 hover:text-white"
+              >
+                <span className="flex items-center gap-3">
+                  <i className="fas fa-envelope w-4 text-center text-cyan-400" />
+                  <span>support@classmate.org</span>
+                </span>
+                <span className="text-[11px] font-medium text-slate-400 transition-colors group-hover:text-cyan-300">
+                  {copiedKey === 'email' ? (
+                    <span className="inline-flex items-center gap-1 text-emerald-400">
+                      <i className="fas fa-check text-[10px]" /> Copied
+                    </span>
+                  ) : (
+                    <i className="fas fa-copy text-[11px]" />
+                  )}
+                </span>
+              </button>
             </div>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-zinc-800/80 pt-6 sm:flex-row">
-          <p className="text-xs text-slate-500">
+        {/* Bottom Bar */}
+        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 sm:flex-row">
+          <p className="text-xs text-slate-400">
             &copy; {new Date().getFullYear()}{' '}
-            <strong className="font-semibold text-slate-300">ClassMate Pro</strong>. All rights
-            reserved. Built by{' '}
-            <span className="font-semibold text-blue-400">SRM Technologies</span>.
+            <span className="font-semibold text-white">ClassMate Pro</span>. Built by{' '}
+            <span className="font-semibold text-cyan-400">Siratim Mustakim Chowdhury</span>.
           </p>
-          <a
-            href="#top"
+
+          <button
+            type="button"
             onClick={scrollToTop}
             aria-label="Back to top"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-900 text-slate-400 transition-all hover:border-blue-500 hover:bg-blue-600 hover:text-white"
+            title="Back to top"
+            className="group flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-r from-blue-500 to-cyan-500 text-white transition-all duration-200 hover:-translate-y-0.5 hover:from-blue-400 hover:to-cyan-400"
           >
-            <i className="fas fa-arrow-up text-xs" />
-          </a>
+            <i className="fas fa-arrow-up text-xs transition-transform duration-200 group-hover:-translate-y-0.5" />
+          </button>
         </div>
       </div>
     </footer>

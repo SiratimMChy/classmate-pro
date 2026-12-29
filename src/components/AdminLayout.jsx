@@ -243,7 +243,7 @@ export default function AdminLayout({ children }) {
               type="button"
               onClick={handleSignOut}
               title="Sign Out"
-              className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-rose-50 text-rose-600 transition-all hover:bg-rose-600 hover:text-white"
+              className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition-all hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
             >
               <i className="fas fa-arrow-right-from-bracket text-xs" />
             </button>
@@ -262,7 +262,7 @@ export default function AdminLayout({ children }) {
                 type="button"
                 onClick={handleSignOut}
                 title="Sign Out"
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white text-slate-500 transition-all hover:bg-rose-600 hover:text-white"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-slate-200/80 bg-white text-slate-500 transition-all hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
               >
                 <i className="fas fa-arrow-right-from-bracket text-xs" />
               </button>
@@ -375,7 +375,7 @@ export default function AdminLayout({ children }) {
                   <button
                     type="button"
                     onClick={handleSignOut}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-600 transition-all hover:bg-rose-600 hover:text-white"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 transition-all hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
                   >
                     <i className="fas fa-arrow-right-from-bracket text-[11px]" />
                     <span>Sign Out</span>

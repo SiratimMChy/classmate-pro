@@ -429,7 +429,7 @@ export default function Navbar({ homeLink = '/', variant = 'light', transparentT
                   <button
                     type="button"
                     onClick={handleSignOut}
-                    className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-medium text-rose-600 hover:bg-rose-50"
+                    className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-medium text-slate-700 transition-colors hover:bg-blue-50 hover:text-blue-700"
                   >
                     <i className="fas fa-sign-out-alt w-4 text-center" />
                     Sign Out
@@ -581,7 +581,7 @@ export default function Navbar({ homeLink = '/', variant = 'light', transparentT
                 <button
                   type="button"
                   onClick={handleSignOut}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-rose-500/10 px-4 py-2.5 text-sm font-semibold text-rose-500"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
                 >
                   <i className="fas fa-sign-out-alt text-xs" />
                   Sign Out ({email})

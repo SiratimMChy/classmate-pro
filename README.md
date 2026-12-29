@@ -13,7 +13,6 @@ This is a complete Next.js App Router and MongoDB rebuild of the original ClassM
 - **Academic PDF Tools**:
   - **Front Page Generator (`/front-page`)**: Individual and group assignment cover pages exported to A4 PDF.
   - **Makeup Exam Form (`/makeup-exam`)**: Application and auto-synced admit card PDF generator.
-  - **Venue Permission (`/permission`)**: Gallery, room, and booth request letters.
 - **CGPA Calculator (`/cgpa`)**: Semester-wise and cumulative GPA planner.
 - **Club Registration (`/club-registration`)**: Student club application form with EmailJS notifications and MongoDB persistence.
 - **Admin Panel (`/admin`, `/admin/approvals`, `/admin/resources`)**: Role-protected dashboard for approving/rejecting submitted questions, managing study resources, and drafting notices.

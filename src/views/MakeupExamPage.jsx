@@ -1,13 +1,44 @@
 "use client";
 
 import { useRef, useState } from 'react';
-import { downloadElementAsPdf } from '../utils/pdfExport';
+import { exportMakeupExamVectorPdf } from '../utils/pdfExport';
 import PageHero from '../components/PageHero';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 const cellLabel = 'border border-black bg-slate-50 px-3 py-2 text-xs font-semibold sm:text-sm';
 const cellInput = 'border border-black px-2 py-1';
 const rawInput = 'w-full bg-transparent px-1 py-1 font-serif text-xs outline-none sm:text-sm';
+
+const DEPARTMENTS = [
+  'CSE',
+  'EEE',
+  'Civil Engineering',
+  'Architecture',
+  'BBA',
+  'THM',
+  'English',
+  'Bangla',
+  'Islamic Studies',
+  'Law',
+  'Public Health',
+];
+
+const BI_SEMESTER_DEPTS = new Set([
+  'Law',
+  'Civil Engineering',
+  'Architecture',
+  'English',
+  'Bangla',
+  'Islamic Studies',
+]);
+
+const YEARS = ['2025', '2026', '2027'];
+const TRI_SEMESTERS = ['Spring', 'Summer', 'Fall'].flatMap((term) =>
+  YEARS.map((yr) => `${term}-${yr}`)
+);
+const BI_SEMESTERS = ['Spring', 'Fall'].flatMap((term) =>
+  YEARS.map((yr) => `${term}-${yr}`)
+);
 
 export default function MakeupExamPage() {
   useDocumentTitle('Makeup Examination Form - ClassMate');
@@ -28,17 +59,28 @@ export default function MakeupExamPage() {
     final: false,
   });
 
-  const handleChange = (field) => (e) => setForm((prev) => ({ ...prev, [field]: e.target.value }));
+  const isBiSemester = BI_SEMESTER_DEPTS.has(form.department);
+  const semesterOptions = isBiSemester ? BI_SEMESTERS : TRI_SEMESTERS;
+
+  const handleChange = (field) => (e) => {
+    const val = e.target.value;
+    setForm((prev) => {
+      const next = { ...prev, [field]: val };
+      if (field === 'department' && BI_SEMESTER_DEPTS.has(val) && prev.semester.startsWith('Summer-')) {
+        next.semester = '';
+      }
+      return next;
+    });
+  };
 
   const formattedExamDate = form.examDate
     ? new Date(form.examDate).toLocaleDateString('en-GB')
     : '';
 
   const handleDownloadPDF = async () => {
-    if (!formRef.current) return;
     setDownloading(true);
     try {
-      await downloadElementAsPdf(formRef.current, 'LeadingUniversity_MakeupExamForm.pdf');
+      await exportMakeupExamVectorPdf(form, formattedExamDate);
     } finally {
       setDownloading(false);
     }
@@ -98,23 +140,33 @@ export default function MakeupExamPage() {
                 <tr>
                   <td className={cellLabel}>Semester-Year:</td>
                   <td className={cellInput}>
-                    <input
-                      type="text"
-                      placeholder="Spring/Summer/Fall/20.."
+                    <select
                       value={form.semester}
                       onChange={handleChange('semester')}
                       className={rawInput}
-                    />
+                    >
+                      <option value="">Select Semester-Year</option>
+                      {semesterOptions.map((sem) => (
+                        <option key={sem} value={sem}>
+                          {sem}
+                        </option>
+                      ))}
+                    </select>
                   </td>
                   <td className={cellLabel}>Department:</td>
                   <td className={cellInput}>
-                    <input
-                      type="text"
-                      placeholder="CSE / English / Law / BBA ..."
+                    <select
                       value={form.department}
                       onChange={handleChange('department')}
                       className={rawInput}
-                    />
+                    >
+                      <option value="">Select Department</option>
+                      {DEPARTMENTS.map((dept) => (
+                        <option key={dept} value={dept}>
+                          {dept}
+                        </option>
+                      ))}
+                    </select>
                   </td>
                 </tr>
                 <tr>

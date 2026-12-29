@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from 'react';
-import { downloadElementAsPdf } from '../utils/pdfExport';
+import { exportFrontPageVectorPdf } from '../utils/pdfExport';
 import PageHero from '../components/PageHero';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
@@ -96,15 +96,10 @@ export default function FrontPageGeneratorPage() {
     setDownloading(true);
     try {
       const snapshot = applyPreview(type);
-      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-      if (!previewRef.current) return;
-
-      const fileName =
-        type === 'group'
-          ? 'Group_Assignment_Front_Page.pdf'
-          : `${snapshot.name || 'Student'}_Front_Page.pdf`;
-      await downloadElementAsPdf(previewRef.current, fileName, {
-        backgroundColor: '#fff',
+      await exportFrontPageVectorPdf({
+        type,
+        data: snapshot,
+        formattedDate: formatDate(snapshot.date),
       });
     } finally {
       setDownloading(false);

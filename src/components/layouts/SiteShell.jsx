@@ -13,7 +13,6 @@ const TRANSPARENT_TOP_ROUTES = new Set([
   "/cgpa",
   "/front-page",
   "/makeup-exam",
-  "/permission",
   "/previous-questions",
   "/submit-question",
   "/study-materials",
@@ -32,17 +31,13 @@ export default function SiteShell({ children }) {
     return <>{children}</>;
   }
 
-  const isDark = pathname === "/compiler";
+  const isDark = false;
   const hideFooter = NO_FOOTER_ROUTES.has(pathname);
   const transparentTop = TRANSPARENT_TOP_ROUTES.has(pathname);
   const homeLink = pathname === "/" ? "#home" : "/";
 
   return (
-    <div
-      className={`flex min-h-screen flex-col ${
-        isDark ? "bg-obsidian-950 text-slate-100" : "bg-slate-50 text-zinc-900"
-      }`}
-    >
+    <div className="flex min-h-screen flex-col bg-slate-50 text-zinc-900">
       <Navbar
         homeLink={homeLink}
         variant={isDark ? "dark" : "light"}

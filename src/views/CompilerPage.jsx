@@ -13,38 +13,44 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 const LANGUAGES = [
   {
-    value: '71',
+    value: '113',
     name: 'Python',
+    version: '3.14',
     mode: 'python',
     img: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg',
   },
   {
-    value: '54',
+    value: '105',
     name: 'C++',
+    version: 'GCC 14',
     mode: 'text/x-c++src',
     img: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg',
   },
   {
-    value: '50',
+    value: '103',
     name: 'C',
+    version: 'GCC 14',
     mode: 'text/x-csrc',
     img: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg',
   },
   {
-    value: '62',
+    value: '91',
     name: 'Java',
+    version: 'JDK 17',
     mode: 'text/x-java',
     img: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg',
   },
   {
-    value: '63',
+    value: '102',
     name: 'JavaScript',
+    version: 'Node 22',
     mode: 'javascript',
     img: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg',
   },
   {
     value: 'html',
     name: 'HTML/CSS/JS',
+    version: 'Live',
     mode: 'htmlmixed',
     img: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg',
   },
@@ -53,22 +59,31 @@ const LANGUAGES = [
 const LANG_MAP = Object.fromEntries(LANGUAGES.map((l) => [l.value, l]));
 
 const TEMPLATES = {
-  '71': `# Python\nprint("Hello, World!")`,
-  '54': `#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    cout << "Hello, World!" << endl;\n    return 0;\n}`,
-  '50': `#include <stdio.h>\n\nint main() {\n    printf("Hello, World!\\n");\n    return 0;\n}`,
-  '62': `public class Main {\n    public static void main(String[] args) {\n        System.out.println("Hello, World!");\n    }\n}`,
-  '63': `console.log("Hello, World!");`,
+  '113': `# Python 3.14\nname = "ClassMate Pro"\nprint(f"Hello from {name}!")`,
+  '105': `#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << "Hello from C++ (GCC 14)!" << endl;\n    return 0;\n}`,
+  '103': `#include <stdio.h>\n\nint main() {\n    printf("Hello from C (GCC 14)!\\n");\n    return 0;\n}`,
+  '91': `public class Main {\n    public static void main(String[] args) {\n        var message = "Hello from Java 17!";\n        System.out.println(message);\n    }\n}`,
+  '102': `// Node.js 22\nconst app = "ClassMate Pro";\nconsole.log(\`Hello from \${app}!\`);`,
   html: {
-    html: `<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <title>My Page</title>\n</head>\n<body>\n  <h1>Hello, ClassMate!</h1>\n</body>\n</html>`,
-    css: `body {\n  font-family: Inter, sans-serif;\n  background: #f8fafc;\n  padding: 2rem;\n}\nh1 { color: #ea580c; }`,
+    html: `<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <title>ClassMate Pro Preview</title>\n</head>\n<body>\n  <h1>Hello, ClassMate Pro!</h1>\n</body>\n</html>`,
+    css: `body {\n  font-family: Inter, sans-serif;\n  background: #f8fafc;\n  padding: 2rem;\n}\nh1 { color: #2563eb; }`,
     js: `console.log("Hello from JS!");`,
   },
 };
 
-export default function CompilerPage() {
-  useDocumentTitle('Online Compiler - ClassMate');
+const FILE_NAMES = {
+  '113': 'main.py',
+  '105': 'main.cpp',
+  '103': 'main.c',
+  '91': 'Main.java',
+  '102': 'index.js',
+  html: 'index.html',
+};
 
-  const [currentLang, setCurrentLang] = useState('71');
+export default function CompilerPage() {
+  useDocumentTitle('Online Compiler - ClassMate Pro');
+
+  const [currentLang, setCurrentLang] = useState('113');
   const [activeTab, setActiveTab] = useState('html');
   const [pickerOpen, setPickerOpen] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
@@ -77,7 +92,9 @@ export default function CompilerPage() {
   const [running, setRunning] = useState(false);
   const [copied, setCopied] = useState(false);
   const [htmlSrcDoc, setHtmlSrcDoc] = useState('');
-  const [editorWidthPct, setEditorWidthPct] = useState(55);
+  const [editorWidthPct, setEditorWidthPct] = useState(56);
+  const [fontSize, setFontSize] = useState(14);
+  const [execTime, setExecTime] = useState(null);
 
   const editorMountRef = useRef(null);
   const editorsRef = useRef({});
@@ -179,8 +196,10 @@ export default function CompilerPage() {
       return;
     }
 
-    setOutput({ text: 'Running…', state: 'running' });
+    setOutput({ text: 'Running...', state: 'running' });
     setRunning(true);
+    setExecTime(null);
+    const t0 = performance.now();
 
     try {
       const res = await fetch('/api/compiler/run', {
@@ -195,6 +214,7 @@ export default function CompilerPage() {
         }),
       });
       const r = await res.json();
+      setExecTime(((performance.now() - t0) / 1000).toFixed(2));
 
       if (r.stdout) setOutput({ text: r.stdout.trimEnd(), state: 'success' });
       else if (r.stderr) setOutput({ text: 'Runtime Error:\n\n' + r.stderr, state: 'error' });
@@ -271,12 +291,37 @@ export default function CompilerPage() {
     if (target) target.setValue('');
   };
 
+  const handleResetTemplate = () => {
+    if (currentLang === 'html') {
+      ['html', 'css', 'js'].forEach((t) => {
+        editorsRef.current[t]?.setValue(TEMPLATES.html[t]);
+      });
+      updatePreview();
+    } else {
+      editorsRef.current.main?.setValue(TEMPLATES[currentLang] || '');
+    }
+    setOutput({ text: '', state: 'idle' });
+    setExecTime(null);
+    toast.success('Template restored!');
+  };
+
+  useEffect(() => {
+    Object.values(editorsRef.current).forEach((cm) => {
+      if (cm?.getWrapperElement) {
+        cm.getWrapperElement().style.fontSize = `${fontSize}px`;
+        cm.refresh();
+      }
+    });
+  }, [fontSize, currentLang]);
+
   const selectedMeta = LANG_MAP[currentLang];
 
   return (
-    <div className="compiler-shell flex h-screen flex-col overflow-hidden bg-obsidian-950 pt-16 text-slate-100">
-      {/* IDE Toolbar */}
-      <div className="flex h-12 shrink-0 items-center justify-between gap-3 border-b border-zinc-800 bg-zinc-900/90 px-3 sm:px-4">
+    <div className="compiler-shell flex h-dvh flex-col overflow-hidden bg-slate-50 pt-[74px] text-slate-100">
+      <div className="mx-auto flex min-h-0 w-full max-w-7xl flex-1 flex-col px-4 pb-4 sm:px-6 lg:px-8">
+        <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-obsidian-950">
+        {/* Modern IDE Toolbar */}
+      <div className="flex h-13 shrink-0 items-center justify-between gap-3 border-b border-zinc-800/90 bg-zinc-900/95 px-3 sm:px-4">
         <div className="flex items-center gap-2.5">
           {/* Desktop Language Picker */}
           <div className="relative hidden sm:block" ref={pickerRef}>
@@ -286,10 +331,13 @@ export default function CompilerPage() {
                 e.stopPropagation();
                 setPickerOpen((prev) => !prev);
               }}
-              className="inline-flex h-8 items-center gap-2 rounded-lg border border-zinc-700 bg-zinc-800 px-3 text-xs font-semibold text-slate-100 transition-colors hover:border-blue-500"
+              className="inline-flex h-8.5 items-center gap-2 rounded-xl border border-zinc-700/80 bg-zinc-800/90 px-3 text-xs font-semibold text-slate-100 transition-colors hover:border-blue-500"
             >
               <img src={selectedMeta.img} alt={selectedMeta.name} className="h-4 w-4" />
               <span>{selectedMeta.name}</span>
+              <span className="rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-medium text-cyan-300">
+                {selectedMeta.version}
+              </span>
               <i
                 className={`fas fa-chevron-down text-[9px] text-slate-400 transition-transform ${
                   pickerOpen ? 'rotate-180' : ''
@@ -298,20 +346,29 @@ export default function CompilerPage() {
             </button>
 
             {pickerOpen && (
-              <div className="animate-fade-up absolute left-0 z-30 mt-2 w-48 overflow-hidden rounded-xl border border-zinc-700 bg-zinc-900 p-1.5 shadow-xs">
+              <div className="animate-fade-up absolute left-0 z-30 mt-2 w-56 overflow-hidden rounded-xl border border-zinc-700 bg-zinc-900 p-1.5">
                 {LANGUAGES.map((lang) => (
                   <button
                     key={lang.value}
                     type="button"
                     onClick={() => selectLanguage(lang.value)}
-                    className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium transition-colors ${
+                    className={`flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-xs font-medium transition-colors ${
                       currentLang === lang.value
-                        ? 'bg-blue-600 text-white'
+                        ? 'bg-gradient-to-r from-blue-500 to-cyan-500 text-white'
                         : 'text-slate-300 hover:bg-zinc-800 hover:text-white'
                     }`}
                   >
-                    <img src={lang.img} alt={lang.name} className="h-4 w-4" />
-                    <span>{lang.name}</span>
+                    <span className="flex items-center gap-2.5">
+                      <img src={lang.img} alt={lang.name} className="h-4 w-4" />
+                      <span>{lang.name}</span>
+                    </span>
+                    <span
+                      className={`rounded px-1.5 py-0.5 text-[10px] ${
+                        currentLang === lang.value ? 'bg-white/20 text-white' : 'bg-zinc-800 text-slate-400'
+                      }`}
+                    >
+                      {lang.version}
+                    </span>
                   </button>
                 ))}
               </div>
@@ -329,16 +386,16 @@ export default function CompilerPage() {
             <i className="fas fa-chevron-down text-[9px] text-slate-400" />
           </button>
 
-          {currentLang === 'html' && (
-            <div className="flex items-center rounded-lg bg-obsidian-950 p-0.5">
+          {currentLang === 'html' ? (
+            <div className="flex items-center rounded-xl bg-obsidian-950 p-0.5">
               {['html', 'css', 'js'].map((t) => (
                 <button
                   key={t}
                   type="button"
                   onClick={() => setActiveTab(t)}
-                  className={`rounded-md px-2.5 py-1 text-[11px] font-semibold uppercase transition-colors ${
+                  className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold uppercase transition-colors ${
                     activeTab === t
-                      ? 'bg-blue-600 text-white'
+                      ? 'bg-gradient-to-r from-blue-500 to-cyan-500 text-white'
                       : 'text-slate-400 hover:text-white'
                   }`}
                 >
@@ -346,10 +403,36 @@ export default function CompilerPage() {
                 </button>
               ))}
             </div>
+          ) : (
+            <span className="hidden items-center gap-2 rounded-lg bg-obsidian-950 px-2.5 py-1 font-mono text-[11px] text-slate-400 md:inline-flex">
+              <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
+              {FILE_NAMES[currentLang]}
+            </span>
           )}
         </div>
 
         <div className="flex items-center gap-1.5">
+          {/* Interactive Font Size Control */}
+          <div className="hidden items-center rounded-lg border border-zinc-800 bg-obsidian-950 px-1 py-0.5 sm:flex">
+            <button
+              type="button"
+              onClick={() => setFontSize((s) => Math.max(11, s - 1))}
+              title="Decrease font size"
+              className="flex h-6 w-6 items-center justify-center rounded text-[11px] text-slate-400 hover:bg-zinc-800 hover:text-white"
+            >
+              -
+            </button>
+            <span className="px-1.5 font-mono text-[10px] text-slate-400">{fontSize}px</span>
+            <button
+              type="button"
+              onClick={() => setFontSize((s) => Math.min(20, s + 1))}
+              title="Increase font size"
+              className="flex h-6 w-6 items-center justify-center rounded text-[11px] text-slate-400 hover:bg-zinc-800 hover:text-white"
+            >
+              +
+            </button>
+          </div>
+
           <button
             type="button"
             onClick={handleCopy}
@@ -360,9 +443,17 @@ export default function CompilerPage() {
           </button>
           <button
             type="button"
+            onClick={handleResetTemplate}
+            title="Reset template"
+            className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-zinc-800 hover:text-cyan-300"
+          >
+            <i className="fas fa-rotate-left text-xs" />
+          </button>
+          <button
+            type="button"
             onClick={handleClearEditor}
             title="Clear editor"
-            className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-zinc-800 hover:text-white"
+            className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-zinc-800 hover:text-rose-400"
           >
             <i className="fas fa-eraser text-xs" />
           </button>
@@ -370,10 +461,10 @@ export default function CompilerPage() {
             type="button"
             onClick={handleRun}
             disabled={running}
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 text-xs font-semibold text-white shadow-sm transition-all hover:bg-emerald-500 disabled:opacity-60"
+            className="ml-1 inline-flex h-8.5 items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-500 to-cyan-500 px-4 text-xs font-semibold text-white transition-all hover:from-blue-400 hover:to-cyan-400 disabled:opacity-60"
           >
             <i className={`fas ${running ? 'fa-spinner fa-spin' : 'fa-play'} text-[10px]`} />
-            <span>{running ? 'Running' : 'Run'}</span>
+            <span>{running ? 'Running' : 'Run Code'}</span>
           </button>
         </div>
       </div>
@@ -393,23 +484,42 @@ export default function CompilerPage() {
             document.body.style.cursor = 'col-resize';
             document.body.style.userSelect = 'none';
           }}
-          className="hidden w-1.5 shrink-0 cursor-col-resize bg-zinc-800 transition-colors hover:bg-blue-500 lg:block"
+          className="hidden w-1.5 shrink-0 cursor-col-resize bg-zinc-800 transition-colors hover:bg-cyan-500 lg:block"
         />
 
         <div className="flex min-h-0 flex-1 flex-col bg-[#0d0d0f]">
-          <div className="flex h-10 shrink-0 items-center justify-between border-b border-zinc-800 bg-zinc-900/70 px-3">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold text-slate-300">
-              <i
-                className={`fas ${
-                  currentLang === 'html' ? 'fa-eye' : 'fa-terminal'
-                } text-blue-400`}
-              />
-              {currentLang === 'html' ? 'Live Preview' : 'Output'}
-            </span>
+          <div className="flex h-10 shrink-0 items-center justify-between border-b border-zinc-800 bg-zinc-900/70 px-3.5">
+            <div className="flex items-center gap-2.5">
+              <span className="inline-flex items-center gap-2 text-xs font-semibold text-slate-300">
+                <i
+                  className={`fas ${
+                    currentLang === 'html' ? 'fa-globe' : 'fa-terminal'
+                  } text-cyan-400`}
+                />
+                {currentLang === 'html' ? 'Live Preview' : 'Console Output'}
+              </span>
+              {currentLang !== 'html' && output.state !== 'idle' && (
+                <span
+                  className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${
+                    output.state === 'success'
+                      ? 'bg-emerald-500/15 text-emerald-300'
+                      : output.state === 'running'
+                        ? 'bg-blue-500/15 text-blue-300'
+                        : 'bg-rose-500/15 text-rose-300'
+                  }`}
+                >
+                  {output.state}
+                  {execTime && output.state !== 'running' ? ` · ${execTime}s` : ''}
+                </span>
+              )}
+            </div>
             {currentLang !== 'html' && (
               <button
                 type="button"
-                onClick={() => setOutput({ text: '', state: 'idle' })}
+                onClick={() => {
+                  setOutput({ text: '', state: 'idle' });
+                  setExecTime(null);
+                }}
                 title="Clear output"
                 className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-zinc-800 hover:text-white"
               >
@@ -476,6 +586,8 @@ export default function CompilerPage() {
           {selectedMeta.name}
         </span>
         <span className="hidden sm:inline">Ctrl + Enter to Run</span>
+      </div>
+      </div>
       </div>
 
       {/* Mobile Bottom Sheet */}

@@ -32,7 +32,7 @@ const SERVICE_LINKS = [
     label: 'Study Materials',
     desc: 'Curated notes, videos & links',
     icon: 'fa-layer-group',
-    tint: 'bg-teal-50 text-teal-600 ring-teal-100',
+    tint: 'bg-cyan-50 text-cyan-600 ring-cyan-100',
   },
   {
     to: '/makeup-exam',
@@ -42,18 +42,11 @@ const SERVICE_LINKS = [
     tint: 'bg-amber-50 text-amber-600 ring-amber-100',
   },
   {
-    to: '/permission',
-    label: 'Venue Permission',
-    desc: 'Gallery, room & booth requests',
-    icon: 'fa-map-marker-alt',
-    tint: 'bg-rose-50 text-rose-600 ring-rose-100',
-  },
-  {
     to: '/club-registration',
     label: 'Club Registration',
     desc: 'Join 16+ LU student clubs',
     icon: 'fa-users',
-    tint: 'bg-teal-50 text-teal-600 ring-teal-100',
+    tint: 'bg-cyan-50 text-cyan-600 ring-cyan-100',
   },
 ];
 

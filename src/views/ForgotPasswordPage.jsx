@@ -48,9 +48,9 @@ export default function ForgotPasswordPage() {
   return (
     <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-obsidian-950 p-6">
       <div className="pointer-events-none absolute -top-24 right-1/4 h-80 w-80 rounded-full bg-blue-600/20 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-24 left-1/4 h-80 w-80 rounded-full bg-teal-600/15 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-24 left-1/4 h-80 w-80 rounded-full bg-cyan-600/15 blur-3xl" />
 
-      <div className="relative w-full max-w-md rounded-3xl border border-slate-200/20 bg-white p-8 shadow-xs">
+      <div className="relative w-full max-w-md rounded-3xl border border-slate-200/20 bg-white p-8">
         <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 ring-1 ring-inset ring-blue-200">
           <i className="fas fa-key text-lg" />
         </div>
@@ -116,7 +116,7 @@ export default function ForgotPasswordPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-xl bg-gradient-to-r from-blue-500 to-cyan-500 px-5 py-3 text-sm font-semibold text-white shadow-2xs transition-all hover:from-blue-400 hover:to-cyan-400 disabled:opacity-70"
+            className="w-full rounded-xl bg-gradient-to-r from-blue-500 to-cyan-500 px-5 py-3 text-sm font-semibold text-white transition-all hover:from-blue-400 hover:to-cyan-400 disabled:opacity-70"
           >
             {loading ? 'Sending...' : 'Send Reset Link'}
           </button>

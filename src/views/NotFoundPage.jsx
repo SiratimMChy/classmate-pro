@@ -8,7 +8,7 @@ export default function NotFoundPage() {
 
   return (
     <main className="flex flex-1 items-center justify-center px-4 pt-24 pb-16">
-        <div className="w-full max-w-md rounded-3xl border border-slate-200/80 bg-white p-10 text-center shadow-xs">
+        <div className="w-full max-w-md rounded-3xl border border-slate-200/80 bg-white p-10 text-center">
           <span className="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 ring-1 ring-inset ring-blue-200">
             <i className="fas fa-compass text-2xl" />
           </span>
@@ -23,7 +23,7 @@ export default function NotFoundPage() {
           </p>
           <Link
             href="/"
-            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-cyan-500 px-6 py-3 text-sm font-semibold text-white shadow-2xs transition-all hover:from-blue-400 hover:to-cyan-400"
+            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-cyan-500 px-6 py-3 text-sm font-semibold text-white transition-all hover:from-blue-400 hover:to-cyan-400"
           >
             <i className="fas fa-home text-xs" /> Back to Home
           </Link>

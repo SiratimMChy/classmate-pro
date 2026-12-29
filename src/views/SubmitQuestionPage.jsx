@@ -94,7 +94,7 @@ export default function SubmitQuestionPage() {
       />
 
       <main className="relative z-10 mx-auto -mt-12 w-full max-w-3xl flex-1 px-4 pb-20 sm:px-6 lg:px-8">
-        <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs sm:p-10">
+        <div className="rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-10">
           <h2 className="text-xl font-bold text-zinc-900">Question Details</h2>
           <p className="mt-1 text-sm text-slate-500">
             Fill in the course metadata and attach a clear PDF scan.
@@ -209,7 +209,7 @@ export default function SubmitQuestionPage() {
                   required
                   className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
                 />
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-blue-600 shadow-sm ring-1 ring-slate-200">
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-blue-600 ring-1 ring-slate-200">
                   <i className="fas fa-cloud-arrow-up text-xl" />
                 </span>
                 <p className="mt-3 text-sm text-slate-600">
@@ -229,7 +229,7 @@ export default function SubmitQuestionPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-cyan-500 px-6 py-3.5 text-sm font-semibold text-white shadow-2xs transition-all hover:from-blue-400 hover:to-cyan-400 disabled:opacity-70"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-cyan-500 px-6 py-3.5 text-sm font-semibold text-white transition-all hover:from-blue-400 hover:to-cyan-400 disabled:opacity-70"
             >
               <i className={`fas ${submitting ? 'fa-spinner fa-spin' : 'fa-paper-plane'} text-xs`} />
               <span>{submitting ? 'Uploading & Submitting…' : 'Submit Question'}</span>

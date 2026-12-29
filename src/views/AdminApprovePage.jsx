@@ -124,7 +124,7 @@ export default function AdminApprovePage() {
             pendingEntries.map(([id, data]) => (
               <div
                 key={id}
-                className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs transition-all hover:shadow-xs lg:flex-row lg:items-center"
+                className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200/80 bg-white p-6 transition-all hover:border-blue-300 lg:flex-row lg:items-center"
               >
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">

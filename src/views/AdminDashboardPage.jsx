@@ -127,67 +127,81 @@ export default function AdminDashboardPage() {
     {
       label: 'Pending Approvals',
       value: stats.pending,
-      icon: 'fa-clock',
-      color: 'bg-amber-50 text-amber-600 ring-amber-200',
+      icon: 'fa-hourglass-half',
+      to: '/admin/approvals',
+      hint: 'Review queue',
     },
     {
       label: 'Approved Questions',
       value: stats.approved,
-      icon: 'fa-check-double',
-      color: 'bg-emerald-50 text-emerald-600 ring-emerald-200',
+      icon: 'fa-circle-check',
+      to: '/previous-questions',
+      hint: 'View bank',
     },
     {
       label: 'Study Resources',
       value: stats.resources,
-      icon: 'fa-book',
-      color: 'bg-blue-50 text-blue-600 ring-blue-200',
+      icon: 'fa-folder-open',
+      to: '/admin/resources',
+      hint: 'Manage library',
     },
     {
       label: 'Announcements',
-      value: '-',
+      value: 'Active',
       icon: 'fa-bullhorn',
-      color: 'bg-teal-50 text-teal-600 ring-teal-200',
+      to: '#announcement-composer',
+      hint: 'Create notice',
     },
   ];
 
   return (
     <>
       <div className="space-y-8">
-        {/* Welcome Banner */}
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <h2 className="text-2xl font-extrabold tracking-tight text-zinc-900">
-              Welcome back, Administrator
-            </h2>
-            <p className="mt-1 text-sm text-slate-500">
-              Live overview of submissions, question bank, and study materials.
-            </p>
+        {/* Obsidian Welcome Banner */}
+        <div className="relative overflow-hidden rounded-3xl bg-obsidian-950 p-6 text-white sm:p-8">
+          <div className="pointer-events-none absolute -top-20 right-0 h-56 w-56 rounded-full bg-blue-600/20 blur-3xl" />
+          <div className="relative flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[11px] font-semibold text-cyan-300">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                System Online
+              </span>
+              <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+                Welcome back, Administrator
+              </h2>
+              <p className="mt-1 text-sm text-slate-400">
+                Live overview of submissions, question bank, and study materials.
+              </p>
+            </div>
+            <Link
+              href="/admin/approvals"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-cyan-500 px-5 py-2.5 text-xs font-semibold text-white transition-all hover:from-blue-400 hover:to-cyan-400"
+            >
+              <i className="fas fa-check-circle text-xs" /> Review Pending ({stats.pending})
+            </Link>
           </div>
-          <span className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3.5 py-1.5 text-xs font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-200">
-            <span className="h-2 w-2 rounded-full bg-emerald-500" /> System Online
-          </span>
         </div>
 
-        {/* KPI Grid */}
+        {/* Interactive KPI Grid */}
         <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {statCards.map((card) => (
-            <div
+            <Link
               key={card.label}
-              className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs transition-all hover:shadow-xs"
+              href={card.to}
+              className="group rounded-2xl border border-slate-200/80 bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-blue-400/70"
             >
               <div className="flex items-center justify-between">
-                <span
-                  className={`flex h-11 w-11 items-center justify-center rounded-xl ring-1 ring-inset ${card.color}`}
-                >
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600 transition-all group-hover:bg-gradient-to-br group-hover:from-blue-500 group-hover:to-cyan-500 group-hover:text-white">
                   <i className={`fas ${card.icon}`} />
                 </span>
-                <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-500">
-                  Live
+                <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600 transition-colors group-hover:bg-blue-50 group-hover:text-blue-700">
+                  {card.hint}
+                  <i className="fas fa-arrow-right text-[9px] transition-transform group-hover:translate-x-0.5" />
                 </span>
               </div>
               <p className="mt-5 text-3xl font-black tracking-tight text-zinc-900">{card.value}</p>
               <p className="mt-1 text-xs font-medium text-slate-500">{card.label}</p>
-            </div>
+            </Link>
           ))}
         </div>
 
@@ -206,37 +220,35 @@ export default function AdminDashboardPage() {
                 title: 'Question Approvals',
                 desc: 'Review submitted exam questions, approve or reject them before publishing.',
                 cta: 'Open Approvals',
-                icon: 'fa-check-circle',
-                iconBg: 'bg-amber-50 text-amber-600 ring-amber-200',
+                icon: 'fa-clipboard-check',
               },
               {
                 to: '/admin/resources',
                 title: 'Study Resources',
                 desc: 'Upload PDFs or publish curated video and external study links.',
                 cta: 'Open Resources',
-                icon: 'fa-book-open',
-                iconBg: 'bg-blue-50 text-blue-600 ring-blue-200',
+                icon: 'fa-folder-open',
               },
             ].map((item) => (
               <Link
                 key={item.to}
                 href={item.to}
-                className="group flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs transition-all hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-xs"
+                className="group flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-6 transition-all hover:-translate-y-0.5 hover:border-blue-400/70"
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <span
-                      className={`flex h-11 w-11 items-center justify-center rounded-xl ring-1 ring-inset ${item.iconBg}`}
-                    >
-                      <i className={`fas ${item.icon} text-lg`} />
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 text-white transition-transform group-hover:scale-105">
+                      <i className={`fas ${item.icon} text-base`} />
                     </span>
-                    <i className="fas fa-arrow-right text-slate-300 transition-all group-hover:translate-x-1 group-hover:text-blue-600" />
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-400 transition-all group-hover:bg-blue-50 group-hover:text-blue-600">
+                      <i className="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-0.5" />
+                    </span>
                   </div>
                   <h3 className="mt-4 text-lg font-bold text-zinc-900">{item.title}</h3>
                   <p className="mt-1.5 text-sm text-slate-500">{item.desc}</p>
                 </div>
                 <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600">
-                  {item.cta} <i className="fas fa-arrow-right text-[10px]" />
+                  {item.cta} <i className="fas fa-arrow-right text-[10px] transition-transform group-hover:translate-x-0.5" />
                 </span>
               </Link>
             ))}
@@ -244,7 +256,7 @@ export default function AdminDashboardPage() {
         </section>
 
         {/* Post Announcement */}
-        <section className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm sm:p-8">
+        <section id="announcement-composer" className="scroll-mt-24 rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-8">
           <div className="mb-6">
             <h2 className="flex items-center gap-2 text-lg font-bold text-zinc-900">
               <i className="fas fa-bullhorn text-blue-600" /> Post Announcement
@@ -418,7 +430,7 @@ export default function AdminDashboardPage() {
               </button>
               <button
                 type="submit"
-                className="ml-auto inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-cyan-500 px-6 py-2.5 text-sm font-semibold text-white shadow-2xs hover:from-blue-400 hover:to-cyan-400"
+                className="ml-auto inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-cyan-500 px-6 py-2.5 text-sm font-semibold text-white hover:from-blue-400 hover:to-cyan-400"
               >
                 <i className="fas fa-paper-plane text-xs" /> Publish Post
               </button>
@@ -435,7 +447,7 @@ export default function AdminDashboardPage() {
             if (e.target === e.currentTarget) setPreviewOpen(false);
           }}
         >
-          <div className="animate-fade-up w-full max-w-lg overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xs">
+          <div className="animate-fade-up w-full max-w-lg overflow-hidden rounded-3xl border border-slate-200 bg-white">
             <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4">
               <h4 className="flex items-center gap-2 text-sm font-bold text-zinc-900">
                 <i className="fas fa-eye text-blue-600" /> Post Preview

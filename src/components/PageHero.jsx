@@ -5,7 +5,7 @@ export default function PageHero({ eyebrow, eyebrowIcon, title, highlight, subti
     >
       {/* Subtle ambient glow */}
       <div className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-blue-600/20 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-24 left-12 h-72 w-72 rounded-full bg-teal-600/15 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-24 left-12 h-72 w-72 rounded-full bg-cyan-600/15 blur-3xl" />
       {/* Subtle grid pattern */}
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.06]"

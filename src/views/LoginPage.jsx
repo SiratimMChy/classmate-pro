@@ -7,8 +7,7 @@ import { signIn } from 'next-auth/react';
 import { toast } from 'sonner';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
-const EMAIL_PATTERN =
-  /^(?:(?:cse|eee|law)_\d{10}@lus\.ac\.bd|[a-z0-9._]+@(gmail|yahoo)\.com)$/;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PASS_PATTERN =
   /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$%^&*()_+?><]).{8,20}$/;
 
@@ -43,7 +42,7 @@ export default function LoginPage() {
 
     let valid = true;
     if (!EMAIL_PATTERN.test(trimmedEmail)) {
-      setEmailError('Email must be like: cse_1234567890@lus.ac.bd or valid Gmail/Yahoo.');
+      setEmailError('Please enter a valid email address.');
       valid = false;
     }
     if (!PASS_PATTERN.test(trimmedPassword)) {
@@ -96,10 +95,10 @@ export default function LoginPage() {
       {/* Left Brand Panel */}
       <div className="relative hidden w-1/2 flex-col justify-between overflow-hidden bg-obsidian-950 p-12 text-white lg:flex">
         <div className="pointer-events-none absolute -top-24 -right-24 h-96 w-96 rounded-full bg-blue-600/25 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 -left-24 h-96 w-96 rounded-full bg-teal-600/20 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 -left-24 h-96 w-96 rounded-full bg-cyan-600/20 blur-3xl" />
 
         <Link href="/" className="relative z-10 inline-flex items-center gap-2.5">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 text-white shadow-2xs">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 text-white">
             <i className="fas fa-graduation-cap" />
           </span>
           <span className="text-2xl font-extrabold tracking-tight">
@@ -149,7 +148,7 @@ export default function LoginPage() {
         <div className="w-full max-w-md">
           <div className="mb-8 flex justify-center lg:hidden">
             <Link href="/" className="inline-flex items-center gap-2.5">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 text-white shadow-sm">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 text-white">
                 <i className="fas fa-graduation-cap" />
               </span>
               <span className="text-2xl font-extrabold tracking-tight text-zinc-900">
@@ -158,7 +157,7 @@ export default function LoginPage() {
             </Link>
           </div>
 
-          <div className="rounded-3xl border border-slate-200/80 bg-white p-8 shadow-xs">
+          <div className="rounded-3xl border border-slate-200/80 bg-white p-8">
             <h2 className="text-2xl font-extrabold tracking-tight text-zinc-900">Sign In</h2>
             <p className="mt-1 text-sm text-slate-500">Enter your credentials to continue</p>
 
@@ -173,7 +172,7 @@ export default function LoginPage() {
                     type="email"
                     id="email"
                     name="email"
-                    placeholder="cse_1234567890@lus.ac.bd"
+                    placeholder="you@example.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
@@ -235,7 +234,7 @@ export default function LoginPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-cyan-500 px-5 py-3 text-sm font-semibold text-white shadow-2xs transition-all hover:from-blue-400 hover:to-cyan-400 disabled:opacity-70"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-cyan-500 px-5 py-3 text-sm font-semibold text-white transition-all hover:from-blue-400 hover:to-cyan-400 disabled:opacity-70"
               >
                 <span>{loading ? 'Signing in...' : 'Sign In'}</span>
                 {!loading && <i className="fas fa-arrow-right text-xs" />}

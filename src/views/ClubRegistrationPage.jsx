@@ -206,12 +206,12 @@ export default function ClubRegistrationPage() {
         <div className="fixed inset-0 bg-gradient-to-b from-obsidian-950/55 via-obsidian-950/40 to-obsidian-950/60 backdrop-blur-[2px]" />
 
         <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <div className="overflow-hidden rounded-3xl border border-white/15 bg-white shadow-xs">
+          <div className="overflow-hidden rounded-3xl border border-white/15 bg-white">
             {/* Header with crisp white circular uncropped LU / club logo */}
             <div className="relative flex flex-col items-center bg-obsidian-950 px-6 py-10 text-center text-white">
               <div className="pointer-events-none absolute -top-16 h-48 w-96 rounded-full bg-blue-600/25 blur-3xl" />
 
-              <div className="relative flex h-32 w-32 items-center justify-center overflow-hidden rounded-full border-[3px] border-blue-400/50 bg-white p-5 shadow-xs sm:h-36 sm:w-36 sm:p-5">
+              <div className="relative flex h-32 w-32 items-center justify-center overflow-hidden rounded-full border-[3px] border-blue-400/50 bg-white p-5 sm:h-36 sm:w-36 sm:p-5">
                 <img
                   src={logoSrc}
                   alt="Leading University / Club Logo"
@@ -431,7 +431,7 @@ export default function ClubRegistrationPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-cyan-500 px-8 py-3 text-sm font-semibold text-white shadow-2xs transition-all hover:from-blue-400 hover:to-cyan-400 disabled:opacity-70 sm:w-auto"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-cyan-500 px-8 py-3 text-sm font-semibold text-white transition-all hover:from-blue-400 hover:to-cyan-400 disabled:opacity-70 sm:w-auto"
                 >
                   {submitting ? (
                     <>

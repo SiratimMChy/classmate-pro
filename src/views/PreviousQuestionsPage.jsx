@@ -195,6 +195,8 @@ export default function PreviousQuestionsPage() {
                 <option value="2023">2023</option>
                 <option value="2024">2024</option>
                 <option value="2025">2025</option>
+                <option value="2026">2026</option>
+                <option value="2027">2027</option>
               </select>
             </div>
 
@@ -253,7 +255,7 @@ export default function PreviousQuestionsPage() {
               {displayedQuestions.map((q, idx) => (
                 <div
                   key={`${q.courseCode}-${q.year}-${q.timestamp || idx}`}
-                  className="flex items-center justify-between gap-4 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs transition-all hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-xs hover:shadow-obsidian-950/5"
+                  className="flex items-center justify-between gap-4 rounded-2xl border border-slate-200/80 bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-blue-300"
                 >
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
@@ -282,7 +284,7 @@ export default function PreviousQuestionsPage() {
                     href={q.fileURL}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-zinc-900 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-blue-600"
+                    className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-obsidian-950 px-4 py-2.5 text-xs font-semibold text-white transition-all hover:bg-gradient-to-r hover:from-blue-500 hover:to-cyan-500"
                   >
                     <i className="fas fa-file-pdf text-rose-300" />
                     <span>Open PDF</span>

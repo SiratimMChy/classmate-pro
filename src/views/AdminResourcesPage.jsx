@@ -168,7 +168,7 @@ export default function AdminResourcesPage() {
         </div>
 
         {/* Add Resource Form */}
-        <section className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm sm:p-8">
+        <section className="rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-8">
           <h3 className="flex items-center gap-2 text-lg font-bold text-zinc-900">
             <i className="fas fa-plus-circle text-blue-600" /> Add Resource
           </h3>
@@ -277,7 +277,7 @@ export default function AdminResourcesPage() {
               <button
                 type="submit"
                 disabled={saving}
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-cyan-500 px-6 py-2.5 text-sm font-semibold text-white shadow-2xs hover:from-blue-400 hover:to-cyan-400 disabled:opacity-70"
+                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-cyan-500 px-6 py-2.5 text-sm font-semibold text-white hover:from-blue-400 hover:to-cyan-400 disabled:opacity-70"
               >
                 <i className={`fas ${saving ? 'fa-spinner fa-spin' : 'fa-save'} text-xs`} />
                 {saving ? 'Saving…' : 'Save Resource'}
@@ -314,7 +314,7 @@ export default function AdminResourcesPage() {
               placeholder="Search by title, type, or description…"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full rounded-2xl border border-slate-200 bg-white py-3 pl-10 pr-10 text-sm text-zinc-900 shadow-2xs outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
+              className="w-full rounded-2xl border border-slate-200 bg-white py-3 pl-10 pr-10 text-sm text-zinc-900 outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
             />
             {search && (
               <button
@@ -343,7 +343,7 @@ export default function AdminResourcesPage() {
                 return (
                   <div
                     key={k}
-                    className="flex items-start justify-between gap-4 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs transition-all hover:shadow-xs"
+                    className="flex items-start justify-between gap-4 rounded-2xl border border-slate-200/80 bg-white p-5 transition-all hover:border-blue-300"
                   >
                     <div className="flex min-w-0 items-start gap-3.5">
                       <span

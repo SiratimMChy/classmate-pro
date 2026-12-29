@@ -7,7 +7,6 @@ const QUICK_LINKS = [
   { to: '/front-page', label: 'Front Page Generator' },
   { to: '/previous-questions', label: 'Previous Questions' },
   { to: '/submit-question', label: 'Submit Question' },
-  { to: '/permission', label: 'Venue Permission' },
   { to: '/makeup-exam', label: 'Makeup Exam Form' },
 ];
 
@@ -138,17 +137,18 @@ export default function Footer() {
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-zinc-900 text-blue-400 ring-1 ring-zinc-800">
                   <i className="fas fa-phone-alt text-xs" />
                 </span>
-                <span>+880-1763-777626</span>
+                <span>+880 1700-000000</span>
               </div>
-              <div className="flex items-start gap-3">
-                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-zinc-900 text-blue-400 ring-1 ring-zinc-800">
+              <div className="flex items-center gap-3">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-zinc-900 text-blue-400 ring-1 ring-zinc-800">
                   <i className="fas fa-envelope text-xs" />
                 </span>
-                <div className="space-y-0.5 text-xs">
-                  <p>cse_2132020056@lus.ac.bd</p>
-                  <p>cse_2132020062@lus.ac.bd</p>
-                  <p>cse_2132020067@lus.ac.bd</p>
-                </div>
+                <a
+                  href="mailto:support@classmate.org"
+                  className="text-xs transition-colors hover:text-blue-400"
+                >
+                  support@classmate.org
+                </a>
               </div>
             </div>
           </div>

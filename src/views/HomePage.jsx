@@ -47,12 +47,12 @@ const SERVICES = [
     desc: 'Fill and export official LU makeup exam forms with admit card.',
   },
   {
-    to: '/permission',
-    video: '/images/boothPermission.mp4',
-    icon: 'fa-map-marker-alt',
-    tag: 'Campus Venue',
-    title: 'Venue Permission',
-    desc: 'Generate gallery, room, and booth permission letters in seconds.',
+    to: '/club-registration',
+    video: '/images/club_video.mp4',
+    icon: 'fa-users',
+    tag: 'Campus Life',
+    title: 'Club Registration',
+    desc: 'Apply to join 16+ Leading University student clubs and societies.',
   },
   {
     to: '/study-materials',
@@ -81,7 +81,7 @@ const ABOUT_PILLARS = [
     icon: 'fa-code',
     title: 'AI & Coding Built In',
     desc: 'Practice Python, C, C++, Java, JavaScript, and web code alongside the StudyMate AI assistant.',
-    tint: 'bg-teal-50 text-teal-700 ring-teal-100',
+    tint: 'bg-cyan-50 text-cyan-700 ring-cyan-100',
   },
   {
     icon: 'fa-building-columns',
@@ -528,8 +528,8 @@ export default function HomePage() {
 
               <div className="mt-8 space-y-5">
                 {[
-                  { icon: 'fa-phone-alt', label: 'Phone', val: '+880-1763-777626' },
-                  { icon: 'fa-envelope', label: 'Email', val: 'cse_2132020056@lus.ac.bd' },
+                  { icon: 'fa-phone-alt', label: 'Phone', val: '+880 1700-000000' },
+                  { icon: 'fa-envelope', label: 'Email', val: 'support@classmate.org' },
                   {
                     icon: 'fa-map-marker-alt',
                     label: 'Location',

@@ -13,7 +13,7 @@ const PASS_PATTERN =
   /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$%^&*()_+?><]).{8,20}$/;
 
 export default function LoginPage() {
-  useDocumentTitle('Sign In — ClassMate Pro');
+  useDocumentTitle('Sign In - ClassMate Pro');
 
   const router = useRouter();
 

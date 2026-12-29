@@ -8,7 +8,7 @@ import { confirmDelete, confirmUpdate, sweetToast } from '../utils/alerts';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 export default function AdminApprovePage() {
-  useDocumentTitle('Question Approvals — ClassMate Admin');
+  useDocumentTitle('Question Approvals - ClassMate Admin');
 
   const { currentUser, isAdmin } = useAuth();
   const [items, setItems] = useState(null);
@@ -117,7 +117,7 @@ export default function AdminApprovePage() {
                 <i className="fas fa-check-circle text-2xl" />
               </span>
               <p className="mt-3 text-sm font-semibold text-slate-700">
-                All caught up — no pending questions.
+                All caught up - no pending questions.
               </p>
             </div>
           ) : (
@@ -129,7 +129,7 @@ export default function AdminApprovePage() {
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="rounded-md bg-blue-50 px-2.5 py-0.5 font-mono text-xs font-bold text-blue-700 ring-1 ring-inset ring-blue-200">
-                      {data?.courseCode || '—'}
+                      {data?.courseCode || '-'}
                     </span>
                     <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-700 ring-1 ring-inset ring-amber-200">
                       <i className="fas fa-hourglass-half text-[9px]" /> Pending
@@ -141,11 +141,11 @@ export default function AdminApprovePage() {
                   <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-xs text-slate-500">
                     <span>
                       <i className="fas fa-university mr-1.5 text-slate-400" />
-                      {data?.department || '—'}
+                      {data?.department || '-'}
                     </span>
                     <span>
                       <i className="fas fa-layer-group mr-1.5 text-slate-400" />
-                      {data?.semester || '—'} {data?.year || ''}
+                      {data?.semester || '-'} {data?.year || ''}
                     </span>
                     <span>
                       <i className="fas fa-user mr-1.5 text-slate-400" />
@@ -153,7 +153,7 @@ export default function AdminApprovePage() {
                     </span>
                     <span>
                       <i className="fas fa-clock mr-1.5 text-slate-400" />
-                      {data?.timestamp ? new Date(data.timestamp).toLocaleString() : '—'}
+                      {data?.timestamp ? new Date(data.timestamp).toLocaleString() : '-'}
                     </span>
                   </div>
                 </div>

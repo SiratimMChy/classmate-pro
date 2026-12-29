@@ -8,7 +8,7 @@ This is a complete Next.js App Router and MongoDB rebuild of the original ClassM
 
 - **Question Bank (`/previous-questions`, `/submit-question`)**: Filter approved past exam papers by course code, title, department, semester, and year, or upload new PDFs via Cloudinary for admin review.
 - **Study Materials (`/study-materials`)**: Searchable library of curated PDFs, lecture videos, and reference links.
-- **StudyMate AI (`/chatbot`)**: Academic Q&A assistant powered by Groq (`llama-3.3-70b-versatile`) through a server-side `/api/ai/chat` route.
+- **StudyMate AI (`/chatbot`)**: Academic Q&A assistant powered by Google Gemini (`gemini-3.8-flash`) through a server-side `/api/ai/chat` route.
 - **Online Compiler (`/compiler`)**: Browser-based CodeMirror IDE supporting Python, C, C++, Java, JavaScript, and live HTML/CSS/JS preview via `/api/compiler/run` (Judge0 CE).
 - **Academic PDF Tools**:
   - **Front Page Generator (`/front-page`)**: Individual and group assignment cover pages exported to A4 PDF.
@@ -45,7 +45,7 @@ This is a complete Next.js App Router and MongoDB rebuild of the original ClassM
    ```bash
    cp .env.example .env
    ```
-   Required variables include `MONGODB_URI`, `MONGODB_DB`, `NEXTAUTH_SECRET`, `NEXTAUTH_URL`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, plus your Cloudinary, Groq, RapidAPI, and EmailJS keys.
+   Required variables include `MONGODB_URI`, `MONGODB_DB`, `NEXTAUTH_SECRET`, `NEXTAUTH_URL`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, plus your Cloudinary, Gemini, RapidAPI, and EmailJS keys.
 
 4. **Run the development server**
    ```bash

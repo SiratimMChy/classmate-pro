@@ -52,7 +52,7 @@ const inputCls =
   'w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-zinc-900 outline-none transition-all focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10';
 
 export default function FrontPageGeneratorPage() {
-  useDocumentTitle('Front Page Generator — ClassMate');
+  useDocumentTitle('Front Page Generator - ClassMate');
 
   const [mode, setMode] = useState('individual');
   const [ind, setInd] = useState(INITIAL_IND);

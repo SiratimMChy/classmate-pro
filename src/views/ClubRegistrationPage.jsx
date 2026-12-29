@@ -77,7 +77,7 @@ const FIELD_LABELS = {
 };
 
 export default function ClubRegistrationPage() {
-  useDocumentTitle('Join a Club — ClassMate');
+  useDocumentTitle('Join a Club - ClassMate');
 
   const [formData, setFormData] = useState(INITIAL_FORM);
   const [logoSrc, setLogoSrc] = useState('/images/leadingLogo.png');
@@ -161,7 +161,7 @@ export default function ClubRegistrationPage() {
 
     setSubmitting(true);
     const fee = CLUB_FEE_MAP[formData.clubSelect] || null;
-    const bkashNumber = CLUB_BKASH_MAP[formData.clubSelect] || '—';
+    const bkashNumber = CLUB_BKASH_MAP[formData.clubSelect] || '-';
 
     try {
       await emailjs.send(EMAILJS_CLUB_SERVICE_ID, EMAILJS_CLUB_TEMPLATE_ID, {
@@ -188,8 +188,8 @@ export default function ClubRegistrationPage() {
     }
   };
 
-  const selectedFee = CLUB_FEE_MAP[formData.clubSelect] || '—';
-  const selectedBkash = CLUB_BKASH_MAP[formData.clubSelect] || '—';
+  const selectedFee = CLUB_FEE_MAP[formData.clubSelect] || '-';
+  const selectedBkash = CLUB_BKASH_MAP[formData.clubSelect] || '-';
 
   return (
       <main className="relative flex-1 overflow-hidden pt-28 pb-20">

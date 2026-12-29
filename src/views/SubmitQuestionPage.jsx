@@ -20,7 +20,7 @@ const inputCls =
   'w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm text-zinc-900 outline-none transition-all focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10';
 
 export default function SubmitQuestionPage() {
-  useDocumentTitle('Submit Question — ClassMate');
+  useDocumentTitle('Submit Question - ClassMate');
 
   const { isAuthenticated, isAdmin } = useAuth();
   const [form, setForm] = useState(INITIAL_FORM);

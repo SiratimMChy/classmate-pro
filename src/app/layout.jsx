@@ -5,7 +5,7 @@ import SiteShell from "@/components/layouts/SiteShell";
 import "./globals.css";
 
 export const metadata = {
-  title: "ClassMate Pro — Academic Collaboration Platform",
+  title: "ClassMate Pro - Academic Collaboration Platform",
   description:
     "Unified university academic hub for past exam papers, study resources, AI tutoring, online code compiler, CGPA planning, and campus forms.",
 };

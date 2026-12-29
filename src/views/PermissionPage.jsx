@@ -9,7 +9,7 @@ const formInputCls =
   'w-full rounded border border-slate-400 bg-transparent px-2.5 py-1.5 font-serif text-sm text-black outline-none focus:border-blue-600';
 
 export default function PermissionPage() {
-  useDocumentTitle('Venue Permission Form — ClassMate');
+  useDocumentTitle('Venue Permission Form - ClassMate');
 
   const formRef = useRef(null);
   const [downloading, setDownloading] = useState(false);

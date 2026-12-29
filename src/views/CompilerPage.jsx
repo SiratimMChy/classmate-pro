@@ -66,7 +66,7 @@ const TEMPLATES = {
 };
 
 export default function CompilerPage() {
-  useDocumentTitle('Online Compiler — ClassMate');
+  useDocumentTitle('Online Compiler - ClassMate');
 
   const [currentLang, setCurrentLang] = useState('71');
   const [activeTab, setActiveTab] = useState('html');

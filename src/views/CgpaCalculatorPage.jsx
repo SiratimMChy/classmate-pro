@@ -61,7 +61,7 @@ function ringColor(gpa) {
 }
 
 export default function CgpaCalculatorPage() {
-  useDocumentTitle('CGPA Calculator — ClassMate');
+  useDocumentTitle('CGPA Calculator - ClassMate');
 
   const [courses, setCourses] = useState([]);
   const [code, setCode] = useState('');
@@ -176,7 +176,7 @@ export default function CgpaCalculatorPage() {
               </div>
               <div>
                 <p className="text-xl font-extrabold text-blue-600">
-                  {totalCredits > 0 ? standing(gpa) : '—'}
+                  {totalCredits > 0 ? standing(gpa) : '-'}
                 </p>
                 <p className="text-xs font-medium text-slate-500">Standing</p>
               </div>

@@ -10,7 +10,7 @@ const cellInput = 'border border-black px-2 py-1';
 const rawInput = 'w-full bg-transparent px-1 py-1 font-serif text-xs outline-none sm:text-sm';
 
 export default function MakeupExamPage() {
-  useDocumentTitle('Makeup Examination Form — ClassMate');
+  useDocumentTitle('Makeup Examination Form - ClassMate');
 
   const formRef = useRef(null);
   const [downloading, setDownloading] = useState(false);
@@ -51,7 +51,7 @@ export default function MakeupExamPage() {
         eyebrowIcon="fa-pen-alt"
         title="Makeup Examination"
         highlight="Application"
-        subtitle="Fill in the form below — the Admit Card mirrors automatically — and download as A4 PDF."
+        subtitle="Fill in the form below - the Admit Card mirrors automatically - and download as A4 PDF."
       />
 
       <main className="relative z-10 mx-auto -mt-12 w-full max-w-4xl flex-1 px-4 pb-20 sm:px-6 lg:px-8">

@@ -58,9 +58,9 @@ const inputCls =
   'w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-zinc-900 outline-none transition-all focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10';
 
 export default function AdminDashboardPage() {
-  useDocumentTitle('Admin Dashboard — ClassMate');
+  useDocumentTitle('Admin Dashboard - ClassMate');
 
-  const [stats, setStats] = useState({ pending: '—', approved: '—', resources: '—' });
+  const [stats, setStats] = useState({ pending: '-', approved: '-', resources: '-' });
   const [form, setForm] = useState(getInitialDraft);
   const [previewOpen, setPreviewOpen] = useState(false);
 
@@ -144,7 +144,7 @@ export default function AdminDashboardPage() {
     },
     {
       label: 'Announcements',
-      value: '—',
+      value: '-',
       icon: 'fa-bullhorn',
       color: 'bg-teal-50 text-teal-600 ring-teal-200',
     },

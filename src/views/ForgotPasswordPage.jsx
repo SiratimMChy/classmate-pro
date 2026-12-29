@@ -6,7 +6,7 @@ import { resetUserPassword } from '@/actions/server/auth';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 export default function ForgotPasswordPage() {
-  useDocumentTitle('Reset Password — ClassMate');
+  useDocumentTitle('Reset Password - ClassMate');
 
   const [email, setEmail] = useState('');
   const [newPassword, setNewPassword] = useState('');

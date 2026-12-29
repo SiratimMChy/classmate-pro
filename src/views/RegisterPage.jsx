@@ -56,7 +56,7 @@ const inputCls =
   'w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-4 text-sm text-zinc-900 outline-none transition-all focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10';
 
 export default function RegisterPage() {
-  useDocumentTitle('Create Account — ClassMate Pro');
+  useDocumentTitle('Create Account - ClassMate Pro');
 
   const router = useRouter();
   const [formData, setFormData] = useState(INITIAL_FORM);

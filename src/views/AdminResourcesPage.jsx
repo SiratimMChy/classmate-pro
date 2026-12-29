@@ -18,7 +18,7 @@ const inputCls =
   'w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-zinc-900 outline-none transition-all focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10';
 
 export default function AdminResourcesPage() {
-  useDocumentTitle('Study Resources — ClassMate Admin');
+  useDocumentTitle('Study Resources - ClassMate Admin');
 
   const { currentUser, isAdmin } = useAuth();
   const [title, setTitle] = useState('');
@@ -181,7 +181,7 @@ export default function AdminResourcesPage() {
                 <input
                   type="text"
                   id="resTitle"
-                  placeholder="e.g. Data Structures Notes — Chapter 3"
+                  placeholder="e.g. Data Structures Notes - Chapter 3"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   required

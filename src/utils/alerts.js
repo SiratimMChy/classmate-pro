@@ -32,7 +32,7 @@ const sweetToastMixin = Swal.mixin({
 });
 
 /**
- * SweetAlert2 toast — used for delete, remove, reject, update, approve, and edit outcomes.
+ * SweetAlert2 toast - used for delete, remove, reject, update, approve, and edit outcomes.
  */
 export function sweetToast(message, icon = 'success') {
   return sweetToastMixin.fire({

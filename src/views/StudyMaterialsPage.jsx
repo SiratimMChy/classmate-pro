@@ -29,7 +29,7 @@ const TYPE_META = {
 };
 
 export default function StudyMaterialsPage() {
-  useDocumentTitle('Study Materials — ClassMate');
+  useDocumentTitle('Study Materials - ClassMate');
 
   const [allResources, setAllResources] = useState([]);
   const [loaded, setLoaded] = useState(false);

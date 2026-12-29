@@ -99,7 +99,7 @@ const ABOUT_STATS = [
 ];
 
 export default function HomePage() {
-  useDocumentTitle('ClassMate Pro — Your Ultimate University Companion');
+  useDocumentTitle('ClassMate Pro - Your Ultimate University Companion');
 
   const [modalOpen, setModalOpen] = useState(false);
   const [slideIndex, setSlideIndex] = useState(0);
@@ -293,7 +293,7 @@ export default function HomePage() {
             </span>
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
-            Everything you need for your university journey — organized cleanly in one place.
+            Everything you need for your university journey - organized cleanly in one place.
           </p>
         </div>
 

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 export default function NotFoundPage() {
-  useDocumentTitle('Page Not Found — ClassMate');
+  useDocumentTitle('Page Not Found - ClassMate');
 
   return (
     <main className="flex flex-1 items-center justify-center px-4 pt-24 pb-16">
